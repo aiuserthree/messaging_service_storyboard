@@ -17,6 +17,26 @@
 
         .ap-wrap { max-width: 980px; margin: 0 auto; }
 
+        /* 진행 순서 한 줄 (11/24 회의) */
+        .ap-flow { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; font-size: 12.5px; color: var(--text-secondary); }
+        .ap-flow li { display: inline-flex; align-items: center; gap: 4px; }
+        .ap-flow li + li::before { content: '›'; color: #94a3b8; margin-right: 2px; }
+        .ap-flow li span { border-radius: 999px; padding: 3px 9px; background: #f1f5f9; white-space: nowrap; }
+        .ap-flow li.on span { background: var(--primary-color); color: #fff; font-weight: 700; }
+
+        /* 업종 먼저 고르기 · 추천 설정 (11/24 회의) */
+        .ind-seg { align-items: center; }
+        .ind-self { margin-left: 4px; }
+        .ind-reco { margin-top: 14px; border: 1px solid #c5e6b4; background: #fbfdf8; border-radius: 12px; padding: 14px 16px; }
+        .ind-reco[hidden], .ind-msg[hidden] { display: none; }
+        .ind-reco h4 { font-size: 14.5px; font-weight: 700; color: #2f4f0c; margin: 0 0 8px; }
+        .ind-reco dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 13px; line-height: 1.6; }
+        .ind-reco dt { color: var(--text-secondary); font-weight: 600; }
+        .ind-reco dd { margin: 0; color: var(--text-primary); }
+        .ind-reco .ind-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+        .ind-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .ind-msg { margin-top: 12px; font-size: 13px; line-height: 1.6; color: #3d6410; background: #f1f9ec; border-radius: 8px; padding: 9px 12px; }
+
         /* 이어쓰기 배너 */
         .draft-banner { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; background: #f1f9ec; border: 1px solid #c5e6b4; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; }
         .draft-banner-text { font-size: 14px; color: #2f4f0c; line-height: 1.55; }
@@ -123,6 +143,16 @@
         .qty-msg.ok { color: #3d6410; background: #f1f9ec; }
         .qty-msg.warn { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
         .qty-msg.idle { color: var(--text-secondary); background: #f8fafc; }
+        /* 건수 기준 안내 · 예상 금액 (11/24 회의) */
+        .qty-guide { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: 13px; color: #334155; background: #f8fafc; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.55; }
+        .qty-guide b { font-weight: 700; color: var(--text-primary); }
+        .qty-est { margin-top: 12px; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; max-width: 420px; }
+        .qty-est-head { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+        .qty-est-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #475569; padding: 3px 0; }
+        .qty-est-row b { color: var(--text-primary); white-space: nowrap; }
+        .qty-est-row.total { border-top: 1px dashed var(--border-color); margin-top: 4px; padding-top: 7px; font-weight: 700; color: var(--text-primary); }
+        .qty-est-row.total b { color: var(--primary-color); font-size: 15px; }
+        .qty-est-note { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.55; }
 
         /* ⑤ 일정 */
         .date-row { display: grid; grid-template-columns: 64px minmax(0, 220px); gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -224,6 +254,10 @@
             .time-row { grid-template-columns: 52px minmax(0, 1fr); }
             .date-row { grid-template-columns: 52px minmax(0, 1fr); }
             .qty-row .ta-input { width: 100%; }
+            .qty-est { max-width: none; }
+            .ind-reco dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+            .ind-reco dd { margin-bottom: 6px; }
+            .ind-actions .btn { flex: 1; }
             .phone-row .ta-input { max-width: none; }
             .draft-banner-actions, .submit-actions { width: 100%; }
             .draft-banner-actions .btn, .submit-actions .btn { flex: 1; }
@@ -244,8 +278,16 @@
                     <div>
                         <h2>타겟 광고 신청</h2>
                         <p class="page-description">매체·타겟·일정·문구를 적어 신청해 주세요. 담당자가 대상 인원(모수)과 견적을 확인해 마이페이지로 안내드립니다.</p>
+                        <ol class="ap-flow" id="applyFlow" aria-label="진행 순서">
+                            <li class="on"><span>1 신청 (지금)</span></li>
+                            <li><span>2 견적 확인·결제</span></li>
+                            <li><span>3 문구 확정</span></li>
+                            <li><span>4 테스트 최종 확인</span></li>
+                            <li><span>5 발송</span></li>
+                            <li><span>6 리포트</span></li>
+                        </ol>
                     </div>
-                    <div><a href="target-ad.html">서비스 소개 보기 ›</a></div>
+                    <div><a href="target-ad.html#taGuide">처음이라면 이용 안내 보기 ›</a></div>
                 </div>
             </div>
 
@@ -260,6 +302,31 @@
                     <button type="button" class="btn btn-sm btn-outline" style="background:#fff;" onclick="saveDraft()">임시저장</button>
                 </div>
             </div>
+
+            <!-- 업종 먼저 고르기 · 추천 설정 -->
+            <section class="ap-sec" id="industryStart">
+                <div class="ap-sec-head"><div class="ap-sec-title">어떤 광고를 보내시나요?</div><span class="ap-sec-sub">업종을 고르면 많이 쓰는 설정을 먼저 채워 드려요. 채운 뒤에도 모두 바꿀 수 있어요</span></div>
+                <div class="seg ind-seg">
+                    <label><input type="radio" name="industry" value="REALESTATE" checked>부동산 분양</label>
+                    <label><input type="radio" name="industry" value="ETC">그 밖의 광고</label>
+                    <button type="button" class="btn btn-sm btn-outline ind-self" onclick="pickIndustry('SELF')">직접 설정할게요</button>
+                </div>
+                <div class="ind-reco" id="indReco">
+                    <h4>부동산 분양 추천 설정<span class="tag-tbd">예시</span></h4>
+                    <dl>
+                        <dt>매체</dt><dd>SKT (통신사 장문 문자, 최소 2만 건부터). 이미지로 알리고 싶다면 직방/호갱노노(부동산 앱)도 많이 써요</dd>
+                        <dt>대상 연령</dt><dd>30~55세, 모자라면 25~60세까지 넓혀도 됨</dd>
+                        <dt>지역</dt><dd>현장이 있는 시·군·구부터 골라 주세요</dd>
+                        <dt>넓힐 순서</dt><dd>지역부터 넓혀요. 현장 시·군·구 → 가까운 시·군·구 순서 (예: 수원시 권선구 → 장안구 → 팔달구)</dd>
+                        <dt>희망 시각</dt><dd>목·금요일 11:00, 다음 11:30 (많이 찾는 시간대라 일찍 신청하면 좋아요)</dd>
+                    </dl>
+                    <div class="ind-actions">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="applyReco()">이대로 시작</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="pickIndustry('SELF')">직접 설정할게요</button>
+                    </div>
+                </div>
+                <div class="ind-msg" id="indMsg" hidden></div>
+            </section>
 
             <form id="applyForm" novalidate onsubmit="return false;">
             <!-- ① 매체 -->
@@ -388,17 +455,25 @@
                     <div class="ap-help">목·금요일 11시 전후는 많이 찾는 시간대라 일찍 마감될 수 있어요.</div>
                 </div>
                 <div class="night-note"><span>⚠</span><div>야간(21시~다음 날 8시) 광고 발송은 법령상 할 수 없어서, 시각은 08:00~20:30 안에서 30분 단위로만 고를 수 있어요.</div></div>
-                <div class="ap-help">발송일 약 일주일 전에 신청하시길 권합니다. 견적 결제는 발송일 ○일 전까지 마쳐 주셔야 해요.<span class="tag-tbd">결정</span></div>
+                <div class="ap-help">발송일 약 일주일 전에 신청하시길 권합니다. 견적 결제 기한은 견적과 함께 알려 드려요.<span class="tag-tbd">정할 것</span></div>
             </section>
 
             <!-- ⑤ 발송 건수 -->
             <section class="ap-sec" id="secQty">
                 <div class="ap-sec-head"><div class="ap-sec-title">⑤ 발송 건수<span class="req">*</span></div><span class="ap-sec-sub">선택한 매체의 최소 건수 이상이어야 해요</span></div>
+                <div class="qty-guide" id="qtyGuide"><b>고른 매체의 최소 건수부터 시작할 수 있어요.</b><span id="qtyGuideText">매체를 고르면 그 매체의 최소 건수·최소 금액을 보여 드려요.</span><button type="button" class="btn btn-sm btn-outline" id="qtyMinBtn" onclick="fillMinQty()">최소 건수로 채우기</button></div>
                 <div class="qty-row">
                     <input type="text" inputmode="numeric" class="ta-input" id="qtyInput" value="15,000" aria-label="발송 건수">
                     <span>건</span>
                 </div>
                 <div class="qty-msg idle" id="qtyMsg">매체를 먼저 골라 주세요.</div>
+                <div class="qty-est" id="qtyEstimate">
+                    <div class="qty-est-head">예상 금액<span class="tag-tbd">예시</span></div>
+                    <div class="qty-est-row"><span>발송 금액 (부가세 별도)</span><b id="estSupply">-</b></div>
+                    <div class="qty-est-row"><span>+ 부가세 10%</span><b id="estVat">-</b></div>
+                    <div class="qty-est-row total"><span>= 결제 금액</span><b id="estTotal">-</b></div>
+                    <div class="qty-est-note" id="estNote">매체와 건수를 고르면 계산해 드려요.</div>
+                </div>
             </section>
 
             <!-- ⑥ 메시지 -->
@@ -455,7 +530,7 @@
                         <li><b>결제(최종 승인) 후에는 매체 예약이 진행되므로, 고객 사정에 따른 취소·환불은 받지 않는 것을 원칙으로 합니다.</b></li>
                         <li>부득이한 사정으로 취소를 요청하시면, 선택하신 매체의 위약금 기준에 따라 위약금을 뺀 금액을 환불해 드립니다. 위약금 기준은 매체마다 다르며, ① 매체 선택의 '선택한 매체의 취소 기준'에서 확인하실 수 있습니다.</li>
                         <li>LG U+처럼 예약이 확정된 뒤에는 취소할 수 없는 매체도 있습니다.</li>
-                        <li>결제는 발송일 ○일 전까지 마쳐 주셔야 합니다.<span class="tag-tbd">결정</span> 기한이 지나면 발송일이 바뀔 수 있습니다.</li>
+                        <li>결제 기한은 견적과 함께 안내해 드립니다.<span class="tag-tbd">정할 것</span> 기한이 지나면 발송일이 바뀔 수 있습니다. 결제할 때 보유 포인트를 먼저 쓸 수 있습니다.</li>
                         <li>매체 검토 과정에서 문구가 바뀔 수 있습니다. 바뀐 문구는 고객님께 확인을 받은 뒤 발송합니다. <b>문구 확인과 수정 요청은 발송 7일 전까지</b> 해 주세요. 수정은 오타만 가능하고, 금액·문구 추가는 대부분의 매체에서 할 수 없습니다.</li>
                         <li>문구를 확정한 뒤, 늦어도 발송 1~2일 전까지 테스트 발송본(문구 캡처와 원문)을 마이페이지로 보내 드립니다. 확정한 문구가 그대로 나갔는지 확인해 주세요.</li>
                     </ul>
@@ -576,7 +651,31 @@
         // ===== ④ 건수 검사 =====
         const qtyInput = document.getElementById('qtyInput');
         function qtyValue() { return Number(qtyInput.value.replace(/[^0-9]/g, '')) || 0; }
+        function updateQtyGuide() {
+            const m = selectedMedia, n = qtyValue();
+            document.getElementById('qtyGuideText').textContent = m
+                ? m.name + ' 최소 ' + fmt(m.minQty) + '건 · 최소 금액 ' + manWon(m.minAmt) + ' (부가세 별도)'
+                : '매체를 고르면 그 매체의 최소 건수·최소 금액을 보여 드려요.';
+            document.getElementById('qtyMinBtn').disabled = !m;
+            const won = v => fmt(v) + '원';
+            if (m && n) {
+                const supply = m.price * n, vat = Math.round(supply * 0.1);
+                document.getElementById('estSupply').textContent = won(supply);
+                document.getElementById('estVat').textContent = won(vat);
+                document.getElementById('estTotal').textContent = won(supply + vat);
+                document.getElementById('estNote').textContent = '발송단가 ' + m.price + '원 × ' + fmt(n) + '건으로 계산한 예시예요. 실제 금액은 대상 인원을 확인한 뒤 견적으로 알려 드리고, 결제할 때 보유 포인트를 먼저 쓸 수 있어요.';
+            } else {
+                ['estSupply', 'estVat', 'estTotal'].forEach(id => document.getElementById(id).textContent = '-');
+                document.getElementById('estNote').textContent = '매체와 건수를 고르면 계산해 드려요.';
+            }
+        }
+        function fillMinQty() {
+            if (!selectedMedia) return;
+            qtyInput.value = fmt(selectedMedia.minQty);
+            checkQty();
+        }
         function checkQty() {
+            updateQtyGuide();
             const msg = document.getElementById('qtyMsg');
             const n = qtyValue();
             if (!selectedMedia) { msg.className = 'qty-msg idle'; msg.textContent = '매체를 먼저 골라 주세요.'; return false; }
@@ -770,6 +869,37 @@
             openModal('doneModal');
         }
 
+        // ===== 업종 먼저 고르기 · 추천 설정 (11/24 회의, 추천값은 〔정할 것〕) =====
+        function showIndMsg(text) { const el = document.getElementById('indMsg'); el.textContent = text; el.hidden = !text; }
+        function pickIndustry(code) {
+            document.getElementById('indReco').hidden = code !== 'REALESTATE';
+            if (code === 'SELF') {
+                document.querySelectorAll('input[name="industry"]').forEach(r => r.checked = false);
+                showIndMsg('아래 양식을 직접 채워 주세요. 업종 추천은 언제든 다시 고를 수 있어요.');
+                document.getElementById('secMedia').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (code === 'ETC') {
+                showIndMsg('그 밖의 업종은 아직 추천 설정이 없어요. 아래 양식을 직접 채워 주세요.');
+            } else {
+                showIndMsg('');
+            }
+        }
+        document.querySelectorAll('input[name="industry"]').forEach(r => r.addEventListener('change', () => pickIndustry(r.value)));
+        function setRadio(name, value) { const r = document.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (r) r.checked = true; }
+        function applyReco() {
+            selectMedia('SKT');
+            ageFrom.value = '30'; ageTo.value = '55'; checkAge();
+            setRadio('expandAge', 'Y'); ageFromWide.value = '25'; ageToWide.value = '60';
+            setRadio('expandRegion', 'Y'); setRadio('expandFirst', 'REGION'); syncExpand();
+            const t1 = document.getElementById('sendTime1'), t2 = document.getElementById('sendTime2');
+            t2.value = ''; t2.dispatchEvent(new Event('change'));
+            t1.value = '11:00'; t1.dispatchEvent(new Event('change'));
+            t2.value = '11:30'; t2.dispatchEvent(new Event('change'));
+            if (qtyValue() < selectedMedia.minQty) fillMinQty();
+            document.getElementById('indReco').hidden = true;
+            showIndMsg('추천 설정을 채웠어요. 지역은 현장이 있는 시·군·구부터 골라 주시고, 희망일은 목·금요일 중에서 골라 보세요. 채운 값은 모두 바꿀 수 있어요.');
+            document.getElementById('secMedia').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         // 임시저장본 불러오기 (목업: SKT 선택 상태)
         selectMedia('SKT');
 
@@ -811,7 +941,9 @@
                     '• 테스트 발송 번호는 받지 않음 — CJ 11/23 회신: CJ가 확인한 뒤 문구 캡처본 + 원문을 메일/메신저(Slack)로 전달. 고객은 마이페이지 「테스트 발송본 확인」에서 확인',
                     '【접근】 로그인 회원만. 진입 시 GET /target-ad/requests/draft → 작성 중 신청이 있으면 값을 채우고 2번 배너 표시',
                     '【운영 흐름】 접수(DB 저장) → 모수확인 요청 양식으로 변환해 Slack으로 CJ 전달 → CJ 회신은 담당자가 확인·승인 → 마이페이지 견적 노출',
-                    '• AI 초안 쓰기 버튼은 넣지 않음 (내부 결정 전). 챗봇 화면은 시연용으로 분리'
+                    '• AI 초안 쓰기 버튼은 넣지 않음 (내부 결정 전). 챗봇 화면은 시연용으로 분리',
+                    '【진행 순서 한 줄】 제목 아래 1 신청(지금) › 2 견적 확인·결제 › 3 문구 확정 › 4 테스트 최종 확인 › 5 발송 › 6 리포트. 서비스 소개 1-1번 이용 안내와 같은 단계 이름. 오른쪽 위 링크는 서비스 소개의 이용 안내(target-ad.html#taGuide)로 (11/24 회의: 처음 온 고객 안내 보강)',
+                    '【모바일】 375px 폭에서 가로 스크롤 없이 쌓이게만 맞춤 (진행 순서는 줄바꿈). 모바일 전용 UI는 범위 미정(11/24 회의)'
                 ]
             },
             {
@@ -826,6 +958,26 @@
                     '【임시저장】 PUT /target-ad/requests/draft {입력값 전체} → {savedAt}. 필수값이 비어도 저장',
                     '• 마지막 저장 시각 표시. 이미지는 업로드한 attachmentId 로 저장',
                     '• 작성 중 신청이 없으면 배너 대신 "[임시저장]하면 이어서 쓸 수 있어요" 한 줄'
+                ]
+            },
+            {
+                selector: '#industryStart',
+                title: '2-1. 업종 먼저 고르기 · 추천 설정',
+                position: { top: '-12px', left: '-12px' },
+                description: '라디오 + 추천 카드 + 버튼',
+                function: '양식 앞에서 업종을 고르면 그 업종에 많이 쓰는 설정을 카드로 보여 주고 [이대로 시작]으로 양식에 미리 채움',
+                behavior: [
+                    '【근거】 11/24 주간회의: "부동산 등 업종을 먼저 선택하면 추천 항목을 보여 주고, 직접 설정하려는 고객은 별도 설정 화면으로" (잠정 개선 방향)',
+                    '【업종】 부동산 분양 / 그 밖의 광고 + [직접 설정할게요]. 업종 목록은 〔정할 것〕 (지금은 분양 광고 고객이 대부분이라 부동산 분양만 추천 카드가 있음)',
+                    '【추천 카드 (부동산 분양)】 매체 SKT(이미지면 직방/호갱노노) · 연령 30~55세(모자라면 25~60세) · 지역은 현장 시·군·구부터 · 넓힐 순서 지역 먼저(현장 → 가까운 시·군·구) · 희망 시각 목·금 11:00, 다음 11:30',
+                    '• 〔정할 것: 업종별 추천값 확정〕 아래 근거가 있는 것 말고는 모두 목업 값. 확정 전에는 카드 제목에 "예시" 꼬리표',
+                    '• 근거가 있는 것: 희망 시각 목·금 11시 전후 = CJ 회신 "보통 목/금 11시대 선호" / 대상이 모자라면 지역·연령을 넓히고 넓힐 순서를 우리가 줌 = CJ 11/23 회신(예시 "수원 권선구>장안구>팔달구") / 매체 최소 건수 2만 건(SKT) = 이용요금표 / 직방·호갱노노가 분양 광고에 쓰임 = 서비스 소개 매체 설명·발송 사례',
+                    '• 근거 없는 것: 매체로 SKT를 고른 것, 연령 30~55세·25~60세, "지역 먼저" 기본값 (6-1번과 같은 〔결정〕). 반응률 같은 통계·수치는 넣지 않음',
+                    '【이대로 시작】 매체 SKT 선택 → 연령 30~55, 넓혀도 됨 25~60 → 지역 넓혀도 됨 · 먼저 넓힐 것 지역 → 희망 시각 11:00 / 11:30 → 건수가 최소 건수보다 적으면 최소 건수로 → 카드 닫고 "추천 설정을 채웠어요. 지역은 현장이 있는 시·군·구부터…" 안내 → ① 매체로 스크롤. 현장명·지역·희망일·문구는 채우지 않음 (현장마다 다름)',
+                    '【직접 설정할게요】 업종 선택을 풀고 카드를 닫은 뒤 ① 매체로 스크롤. 양식은 지금 그대로',
+                    '【그 밖의 광고】 "아직 추천 설정이 없어요. 아래 양식을 직접 채워 주세요." 안내만',
+                    '• 고른 업종은 신청과 함께 저장(industry_cd)해 나중에 업종별 추천값을 정하는 데 씀 〔정할 것〕. CJ 양식으로는 보내지 않음',
+                    '• 목업은 카드 내용을 보이려고 부동산 분양이 골라진 상태로 시작. 실제는 아무것도 안 고른 상태로 시작하고, 작성 중 신청을 불러온 경우에는 이 카드를 접어 둠'
                 ]
             },
             {
@@ -852,7 +1004,7 @@
                 function: '고른 매체의 이름 · 그룹 배지, 발송단가 · 최소 건수 · 최소 금액(큰 숫자 3칸), 취소 기준 한 줄, 매체별 따로 신청 안내',
                 behavior: [
                     '【숫자】 요금표 값 그대로. 예: KT·SKT 100원 · 2만 건 · 200만 원 / LG U+ 100원 · 5만 건 · 500만 원 / L.Point 80원 · 3만 건 · 240만 원 / 직방/호갱노노 150원 · 2만 건 · 300만 원',
-                    '• 최소 금액 = 발송단가 × 최소 건수 (부가세 별도). 실제 금액은 담당자 견적',
+                    '• 최소 금액 = 발송단가 × 최소 건수 (부가세 별도 - CJ 11/12 회신으로 확정). 실제 금액은 담당자 견적',
                     '• 표시 단가는 요금표 값. 톡벨 판매 단가가 정해지면 그 값으로 교체 〔결정〕',
                     '【취소 기준】 고른 매체 한 줄만 표시 (고지 문구 파일 2장. 하나·롯데·현대카드·L.Point·직방/호갱노노는 "그 밖의 매체" 문구: D-3까지 취소, 이후 20%)',
                     '• ⑦ 고지의 "선택한 매체의 취소 기준"은 이 패널을 가리킴',
@@ -916,7 +1068,7 @@
                     '• 안내 "원하는 시각이 마감되면 가까운 시각으로 예약하고 안내드립니다." + 도움말 "목·금요일 11시 전후는 많이 찾는 시간대라 일찍 마감될 수 있어요." (CJ: 보통 목/금 11시대 선호)',
                     '• CJ 전달 형식: 발송가망일 1~3순위 / 희망 시각 1) 11:00 2) 11:30',
                     '• 21시~다음 날 8시는 선택지에 없음 — 이용약관 제12조: 야간 광고 전송은 이용 정지 사유',
-                    '【결제 기한】 발송일 ○일 전 〔결정〕 (CJ 입금 기한 발송 D-3보다 앞)'
+                    '【결제 기한】 "견적 결제 기한은 견적과 함께 알려 드려요" 〔정할 것: 고객 결제 마감〕. 톡벨-CJ 정산이 후불(11/24 결정, 건별 비용 선입금 없음)이라 예전 "CJ 입금 기한 발송 D-3보다 앞" 기준은 없앰. 고객이 미리 결제하는 구조는 그대로'
                 ]
             },
             {
@@ -929,7 +1081,22 @@
                     '【입력】 숫자만, 천 단위 쉼표 자동',
                     '【검사】 qty ≥ 선택 매체 min_qty. 미달이면 빨간 안내(최소 건수·최소 금액·모자란 건수) + 접수 막음',
                     '• 매체를 바꾸면 바로 다시 검사. 다른 광고주와 합쳐서 채울 수 없음',
-                    '【참고】 모수 추출 과정에서 계약 수량보다 많이 나갈 수 있고 초과분은 서비스(버퍼 발송)'
+                    '【참고】 모수 추출 과정에서 계약 수량보다 많이 나갈 수 있고 초과분은 서비스(버퍼 발송)',
+                    '【기준 안내】 입력 칸 위 "고른 매체의 최소 건수부터 시작할 수 있어요." + 고른 매체의 최소 건수·최소 금액 (① 매체 정보 패널과 같은 값) + [최소 건수로 채우기]. 매체를 안 골랐으면 버튼 비활성 - 근거: 11/24 주간회의 "금액을 고르는 화면에서 어떤 금액부터 골라야 할지 안내가 부족"'
+                ]
+            },
+            {
+                selector: '#qtyEstimate',
+                title: '8-1. 예상 금액 (예시)',
+                position: { top: '-12px', left: '-12px' },
+                description: '금액 요약 (Summary)',
+                function: '고른 매체·건수로 발송 금액(부가세 별도) + 부가세 10% = 결제 금액 구조를 미리 보여 줌',
+                behavior: [
+                    '【근거】 단가·최소 금액·발송 금액은 부가세 별도로 확정 표기 (CJ 11/12 회신 "기재된 단가·최소 금액은 부가세 별도"). 결제 때 부가세를 더하는 지금 결제 구조를 씀 (11/24 주간회의 결정, 기존 충전 로직 그대로)',
+                    '【계산】 발송 금액 = 발송단가 × 건수, 부가세 = 발송 금액 × 10%, 결제 금액 = 합계. 매체나 건수가 바뀌면 바로 다시 계산',
+                    '• 톡벨 판매 단가는 〔미정〕 → 지금은 ① 매체 패널의 요금표 발송단가로 계산하고, 제목에 "예시" 꼬리표 + "실제 금액은 대상 인원을 확인한 뒤 견적으로" 안내. 판매 단가가 정해지면 그 값으로 바꾸고 "예시"를 "예상"으로',
+                    '• 결제 때 보유 포인트를 먼저 쓸 수 있다는 안내 한 줄 (11/24 주간회의 결정: 기존 포인트 제도 유지, 결제 시 사용)',
+                    '• 접수 때는 결제하지 않음. 실제 결제 금액은 관리자 승인 견적 기준'
                 ]
             },
             {
@@ -955,7 +1122,7 @@
                 description: '고지 박스 + 필수 체크',
                 function: '취소·환불 고지(고지 문구 파일 1장 전체)와 필수 동의 체크',
                 behavior: [
-                    '【고지】 1장 문구 그대로. "결제는 발송일 ○일 전까지"의 ○은 〔결정〕',
+                    '【고지】 1장 문구 그대로. 결제 기한 줄은 "결제 기한은 견적과 함께 안내" 〔정할 것: 고객 결제 마감〕 (톡벨-CJ 후불 정산, 11/24 결정이라 D-3에 묶이지 않음) + "결제할 때 보유 포인트를 먼저 쓸 수 있습니다" (11/24 주간회의 결정)',
                     '• 문구 줄에 추가: 문구 확인·수정 요청은 발송 7일 전까지, 수정은 오타만(금액·문구 추가는 대부분 매체 불가). 마지막 줄: 문구 확정 뒤 늦어도 발송 1~2일 전까지 테스트 발송본(캡처·원문)을 보내고, 고객은 확정 문구가 그대로 나갔는지 확인 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7 / CJ 원문("오타가 있을 경우에는 수정 가능하나, 금액 및 일부 워딩 추가 등의 수정은 특정 매체 제외하고 불가", "최종 발송 4~5일전까지 수정 사항 전달시에는 반영이 가능", 11/23 16:12 "테스트발송의 경우, 보통 D-1~2일전까지 발송됩니다!")',
                     '【필수 동의】 결제 후 고객 사정 취소 불가 동의 — 체크해야 접수',
                     '• 동의 시각·고지 문구 버전을 신청에 같이 저장 (분쟁 대비)',
@@ -974,7 +1141,7 @@
                     '• 실패하면 아래에 항목 목록을 띄우고 첫 항목으로 스크롤',
                     '【접수】 POST /target-ad/requests {media_cd, campaign_name, age_from, age_to, expand_age, age_wide_from, age_wide_to, regions[], expand_region, wide_regions[], expand_first, send_dates[], send_times[], qty, title, body, image_id, link_url, agreed_at} → {requestNo} → 상태 RECEIVED, 작성 중 신청 삭제',
                     '【CJ 양식 변환】' + cjMapTable,
-                    '【결제】 접수 때는 결제하지 않음. 관리자 승인 견적이 나오면 마이페이지에서 결제(카드·가상계좌·전용계좌, 이니시스 PG 견적 금액 고정). 포인트·마일리지 사용 여부는 회계 확인 후 결정 (11/16 회의)'
+                    '【결제】 접수 때는 결제하지 않음. 관리자 승인 견적이 나오면 마이페이지에서 결제: 보유 포인트·마일리지를 먼저 쓰고 남은 금액은 카드·가상계좌·전용계좌(이니시스 PG 견적 금액 고정) - 근거: 11/24 주간회의 결정(기존 포인트 제도 유지, 결제 시 사용)'
                 ]
             },
             {

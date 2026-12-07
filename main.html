@@ -1262,6 +1262,27 @@ body {
     background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
 }
 
+/* 타겟 광고 메시지 진입 배너 (11/24 회의) */
+.banner-targetad {
+    background: linear-gradient(135deg, #f1f9ec 0%, #e2f5dc 55%, #eef8fd 100%);
+}
+.banner-targetad .insight-main-text,
+.banner-targetad .insight-subtitle {
+    color: var(--text-primary);
+}
+.banner-targetad .insight-subtitle {
+    font-weight: 700;
+    color: #4a7812;
+}
+.banner-targetad .insight-link {
+    color: #4a7812;
+    opacity: 1;
+}
+.dashboard-promo-bleed .banner-targetad {
+    padding-left: 46px;
+    padding-right: 46px;
+}
+
 .insight-content {
     flex: 1;
     display: flex;
@@ -2250,6 +2271,18 @@ body {
                         <div class="banner-carousel" id="bannerCarousel">
                             <div class="banner-slides">
                                 <div class="banner-slide active">
+                                    <div class="insight-card banner-targetad" id="bannerTargetAd">
+                                        <div class="insight-content">
+                                            <div class="insight-subtitle">NEW · 타겟 광고 메시지</div>
+                                            <div class="insight-main-text">광고 수신에 동의한 분들 중<br>원하는 연령·지역에만 보내세요</div>
+                                            <a href="target-ad.html" class="insight-link">처음이라면 이용 안내 보기 ></a>
+                                        </div>
+                                        <div class="insight-illustration">
+                                            <div class="insight-book">🎯</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="banner-slide">
                                     <div class="insight-card banner-guide">
                                         <div class="insight-content">
                                             <div class="insight-subtitle">사용법이 더 궁금하다면?</div>
@@ -3133,8 +3166,10 @@ body {
                 selector: '#bannerCarousel',
                 title: '이벤트·프로모션 롤링 배너',
                 position: { top: '20px', left: '20px' },
-                function: '대시보드 요약 영역 내 가이드·이벤트 안내 롤링',
+                function: '대시보드 요약 영역 내 타겟 광고 메시지·가이드·이벤트 안내 롤링',
                 behavior: [
+                    '【첫 장: 타겟 광고 메시지】 "광고 수신에 동의한 분들 중 원하는 연령·지역에만 보내세요" + [처음이라면 이용 안내 보기] → target-ad.html (서비스 소개의 처음 오는 고객 안내). 근거: 11/24 주간회의 "안내 페이지나 메인 화면에서 가입·신청 흐름으로 유입"',
+                    '• 메인에 타겟 광고로 가는 길이 없어서 추가. 둘째 장 사용자 가이드, 셋째 장 이벤트',
                     '5초 간격 자동 롤링',
                     '좌우 화살표 버튼으로 수동 전환',
                     '마우스 오버 시 자동 롤링 정지',
