@@ -47,10 +47,6 @@
         .detail-name { font-size: 22px; font-weight: 800; margin: 2px 0 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .detail-meta { font-size: 13px; color: var(--text-secondary); }
         .detail-actions { display: flex; gap: 8px; }
-        .next-action { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px 16px; }
-        .next-action-text { font-size: 14px; color: #9a3412; font-weight: 600; }
-        .next-action-text small { display: block; font-size: 12.5px; font-weight: 400; color: #c2410c; margin-top: 2px; }
-
         .st { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
         .st-received { background: #f1f5f9; color: #475569; }
         .st-quoteprep { background: #e0f2fe; color: #0369a1; }
@@ -68,23 +64,10 @@
         .pending-box { display: flex; gap: 12px; align-items: flex-start; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #075985; line-height: 1.6; }
         .approve-note { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: #3d6410; background: #f1f9ec; border: 1px solid #c5e6b4; border-radius: 8px; padding: 7px 10px; margin-bottom: 12px; }
 
-        /* 금액 */
-        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-        .amount { background: #f8fafc; border-radius: 12px; padding: 12px 14px; }
-        .amount .t { font-size: 12px; color: var(--text-secondary); }
-        .amount .n { font-size: 18px; font-weight: 800; margin-top: 2px; }
-        .amount.total { background: #f1f9ec; }
-        .amount.total .n { color: var(--primary-color); }
-
         /* 결제 (이니시스 PG) */
-        .pay-methods { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-        .pay-method { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 16px; font-size: 14px; cursor: pointer; background: #fff; }
-        .pay-method input { accent-color: var(--primary-color); margin: 0; }
-        .pay-method:has(input:checked) { border-color: var(--primary-color); background: rgba(100,160,24,.06); color: #3d6410; font-weight: 600; }
         .pay-label { font-size: 13px; font-weight: 700; color: #334155; margin-top: 16px; }
         .vbank-note { margin-top: 10px; font-size: 13px; color: #075985; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px 14px; line-height: 1.6; }
         .vbank-note[hidden] { display: none; }
-        .point-use { margin-top: 16px; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 12px 14px; background: #fafafa; }
         .point-use-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
         .point-use-head label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
         .point-use-head input { width: 16px; height: 16px; accent-color: var(--primary-color); margin: 0; }
@@ -97,25 +80,6 @@
         .point-use-note[hidden] { display: none; }
         .due-line { margin-top: 12px; font-size: 13.5px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 14px; line-height: 1.6; }
 
-        /* 수정 문구 비교 */
-        .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .cmp-col { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
-        .cmp-col h5 { font-size: 12.5px; font-weight: 700; padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid var(--border-color); color: #475569; }
-        .cmp-col.new { border-color: #fdba74; }
-        .cmp-col.new h5 { background: #fff7ed; color: #c2410c; border-bottom-color: #fed7aa; }
-        .cmp-body { padding: 12px; font-size: 13.5px; line-height: 1.75; white-space: pre-line; }
-        .cmp-body del { color: #b91c1c; background: #fef2f2; }
-        .cmp-body ins { color: #c2410c; text-decoration: none; background: #ffedd5; font-weight: 600; }
-        .staff-memo { margin-top: 12px; font-size: 13px; background: #f8fafc; border-left: 3px solid #94a3b8; padding: 8px 12px; color: #334155; line-height: 1.6; }
-
-        /* 반려 */
-        .reject-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #7f1d1d; line-height: 1.7; }
-        .reject-box .who { font-size: 12px; color: #b91c1c; font-weight: 700; margin-bottom: 4px; }
-
-        /* 리포트 */
-        .tbl tr.example td { color: var(--text-muted); background: #fafafa; }
-        .tbl .ex-tag { font-size: 11px; color: #64748b; background: #eef2f7; border-radius: 4px; padding: 0 5px; margin-left: 4px; font-weight: 600; }
-
         /* 확인 창 */
         .confirm-modal { max-width: 480px; }
         .confirm-modal .modal-body { display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #334155; line-height: 1.6; }
@@ -123,20 +87,6 @@
         .confirm-modal .ta-select { width: 100%; font-size: 14px; padding: 10px 36px 10px 12px; }
         .penalty { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #9a3412; }
         .penalty small { display: block; color: #c2410c; font-size: 12px; margin-top: 4px; }
-
-        /* 스텝퍼 */
-        .stepper { display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
-        .stp { text-align: center; position: relative; padding-top: 4px; }
-        .stp::before { content: ''; position: absolute; top: 18px; left: -50%; width: 100%; height: 3px; background: #e2e8f0; z-index: 0; }
-        .stp:first-child::before { display: none; }
-        .stp.done::before, .stp.cur::before { background: var(--primary-color); }
-        .stp-dot { width: 30px; height: 30px; margin: 0 auto 8px; border-radius: 50%; background: #fff; border: 2px solid #cbd5e1; color: #94a3b8; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-        .stp.done .stp-dot { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
-        .stp.cur .stp-dot { border-color: var(--primary-color); color: var(--primary-color); box-shadow: 0 0 0 4px rgba(100,160,24,.15); }
-        .stp-name { font-size: 12.5px; font-weight: 600; color: var(--text-muted); word-break: keep-all; }
-        .stp.done .stp-name { color: var(--text-primary); }
-        .stp.cur .stp-name { color: var(--primary-color); font-weight: 800; }
-        .stp-date { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
         /* 정리본 */
         .sum-grid { display: grid; grid-template-columns: 120px 1fr; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
@@ -196,40 +146,11 @@
         .fix-form label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
         .file-line { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--text-secondary); flex-wrap: wrap; }
 
-        /* 최종 대상 조건 (확대 적용, CJ 11/23 회신) */
-        .final-target { margin-top: 12px; border: 1px solid #c5e6b4; background: #fbfdf8; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.6; }
-        .final-target h5 { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #2f4f0c; }
-        .final-target dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 10px; margin: 0; }
-        .final-target dt { color: var(--text-secondary); }
-        .final-target dd { margin: 0; font-weight: 600; color: var(--text-primary); }
-        .final-target s { color: var(--text-muted); font-weight: 400; margin-right: 4px; }
-        .wide-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--primary-color); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
-        .same-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #475569; background: #e2e8f0; border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
         /* 테스트 발송 */
-        .test-raw { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-        .test-raw h5 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--text-secondary); background: #f8fafc; padding: 8px 12px; border-bottom: 1px solid var(--border-color); }
-        .test-raw pre { margin: 0; padding: 10px 12px; white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.7; flex: 1; }
-        .test-rules { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .test-rule { background: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: #334155; }
-        .test-rule b { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
-        .test-rule.due { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-        @media (max-width: 768px) { .test-rules { grid-template-columns: 1fr; } }
-        .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .test-card { border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
-        .test-img { height: 220px; background: repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 8px,#eef2f7 8px,#eef2f7 16px); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12.5px; color: #64748b; padding: 10px; }
-        .test-meta { padding: 10px 12px; font-size: 12.5px; }
-        .test-meta strong { display: block; font-size: 13.5px; }
-        .test-meta span { color: var(--text-muted); }
-        .resp-box { margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #991b1b; line-height: 1.6; }
-        .resp-box b { font-weight: 800; }
         .agree-line { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13.5px; cursor: pointer; }
         .agree-line input { width: 18px; height: 18px; accent-color: var(--primary-color); }
 
         /* 리포트 */
-        .report-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-        .kpi { background: #f8fafc; border-radius: 12px; padding: 14px; }
-        .kpi .t { font-size: 12px; color: var(--text-secondary); }
-        .kpi .n { font-size: 20px; font-weight: 800; margin-top: 2px; }
         .report-files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 
         /* 타임라인 */
@@ -272,20 +193,59 @@
             .detail-name { font-size: 19px; }
             .detail-actions { width: 100%; }
             .detail-actions .btn { flex: 1; }
-            .stepper { grid-template-columns: repeat(4, 1fr); row-gap: 14px; }
-            .stp:nth-child(5)::before { display: none; }
             .sum-grid { grid-template-columns: 88px 1fr; }
-            .va-grid, .amount-grid, .cmp-grid { grid-template-columns: 1fr; }
-            .fix-item { grid-template-columns: 1fr; }
-            .test-grid { grid-template-columns: 1fr; }
-            .test-grid .test-raw { grid-column: auto !important; }
-            .report-kpis { grid-template-columns: repeat(2, 1fr); }
+            .va-grid { grid-template-columns: 1fr; }
+            .detail-chips .ta-chip { white-space: normal; }
             .btn-row .btn { flex: 1; min-width: 0; }
             .question-box, .va-sms { flex-direction: column; }
         }
     </style>
+    <link rel="stylesheet" href="css/mypage-target-ad-ui.css">
 </head>
 <body>
+    <!-- 아이콘 (인라인 SVG, 외부 라이브러리 없음 - target-ad.html 과 같은 모양) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="13" width="3" height="5" rx=".5"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h12v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+        <symbol id="i-team" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+        <symbol id="i-click" viewBox="0 0 24 24"><path d="M9 3v3M3 9h3M5 5l2 2"/><path d="M10 10l10 4-4 2-2 4z"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.5 4 5.5"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 16V8h3a2 2 0 010 4h-3"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol>
+        <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+        <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+        <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    </svg>
     <div class="app-container">
         <script>document.write(createHeader());</script>
 
@@ -326,13 +286,18 @@
                         <span>실제 화면에는 없음. 상태마다 보이는 섹션을 확인하는 용도 (작성 중은 신청 화면에서 이어서 작성)</span>
                     </div>
 
-                    <!-- 상단 요약 -->
+                    <!-- 상단 요약 + 지금 할 일 -->
                     <section class="sec" id="detailHeader">
                         <div class="detail-top">
                             <div>
                                 <div class="detail-no">TA-20261110-003</div>
                                 <div class="detail-name">동탄 한빛 오피스텔 <span class="st st-quote" id="statusBadge">견적 확인·결제 대기</span></div>
-                                <div class="detail-meta">SKT · 20,000건 · 접수 2026.11.10 15:02</div>
+                                <div class="detail-chips">
+                                    <span class="ta-chip line"><svg class="ic"><use href="#i-phone"/></svg>SKT</span>
+                                    <span class="ta-chip line"><svg class="ic"><use href="#i-users"/></svg>20,000건</span>
+                                    <span class="ta-chip line"><svg class="ic"><use href="#i-calendar"/></svg>발송 희망 11/27(금)</span>
+                                    <span class="ta-chip line"><svg class="ic"><use href="#i-clock"/></svg>접수 2026.11.10 15:02</span>
+                                </div>
                             </div>
                             <div class="detail-actions">
                                 <a href="mypage-target-ad.html" class="btn btn-outline btn-sm">목록</a>
@@ -340,180 +305,245 @@
                                 <button type="button" class="btn btn-outline btn-sm" id="cancelReqBtn" onclick="openModal('cancelReqModal')">취소 요청</button>
                             </div>
                         </div>
-                        <div class="next-action" id="nextAction">
-                            <div class="next-action-text"><span id="nextActionText">견적을 확인하고 결제해 주세요 (카드·가상계좌·전용계좌)</span><small id="nextActionSub">결제 기한(견적에 적힌 날짜)까지 결제해 주세요. 보유 포인트도 쓸 수 있어요.</small></div>
-                            <a href="#paySection" class="btn btn-primary btn-sm" id="nextActionLink">확인하러 가기</a>
+                        <div class="now-card me" id="nextAction">
+                            <span class="ic-box lg orange" id="nextActionIcon"><svg class="ic"><use href="#i-card"/></svg></span>
+                            <div>
+                                <span class="now-label" id="nextActionLabel">지금 할 일</span>
+                                <div class="now-title" id="nextActionText">견적을 확인하고 결제해 주세요 (카드·가상계좌·전용계좌)</div>
+                                <small class="now-sub" id="nextActionSub">결제 기한(견적에 적힌 날짜)까지 결제해 주세요. 보유 포인트도 쓸 수 있어요.</small>
+                            </div>
+                            <div class="now-right">
+                                <span class="ta-dday" id="nextActionDue"></span>
+                                <a href="#paySection" class="btn btn-primary btn-sm" id="nextActionLink">확인하러 가기</a>
+                            </div>
                         </div>
                     </section>
 
                     <!-- 진행 단계 -->
                     <section class="sec" id="stepperSection">
-                        <div class="stepper" id="stepper">
-                            <div class="stp"><div class="stp-dot">1</div><div class="stp-name">신청</div><div class="stp-date">11/10</div></div>
-                            <div class="stp"><div class="stp-dot">2</div><div class="stp-name">모수·견적</div><div class="stp-date">11/13</div></div>
-                            <div class="stp"><div class="stp-dot">3</div><div class="stp-name">결제</div><div class="stp-date">&nbsp;</div></div>
-                            <div class="stp"><div class="stp-dot">4</div><div class="stp-name">문구 확인</div><div class="stp-date">&nbsp;</div></div>
-                            <div class="stp"><div class="stp-dot">5</div><div class="stp-name">테스트 확인</div><div class="stp-date">&nbsp;</div></div>
-                            <div class="stp"><div class="stp-dot">6</div><div class="stp-name">발송</div><div class="stp-date">11/27 희망</div></div>
-                            <div class="stp"><div class="stp-dot">7</div><div class="stp-name">리포트</div><div class="stp-date">&nbsp;</div></div>
-                        </div>
+                        <div class="sec-head"><div class="sec-title">진행 단계</div><span class="sec-sub">서비스 소개의 이용 안내 6단계와 같아요</span></div>
+                        <ol class="big-stepper" id="stepper">
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-file"/></svg><b class="stp-no">1</b></span><span class="stp-name">신청</span><span class="stp-date">11/10 접수</span><span class="stp-now">지금</span></li>
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-card"/></svg><b class="stp-no">2</b></span><span class="stp-name">견적 확인 · 결제</span><span class="stp-date">11/13 견적 안내</span><span class="stp-now">지금</span></li>
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-pen"/></svg><b class="stp-no">3</b></span><span class="stp-name">문구 확정</span><span class="stp-date">발송 7일 전까지</span><span class="stp-now">지금</span></li>
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-eye"/></svg><b class="stp-no">4</b></span><span class="stp-name">테스트 확인</span><span class="stp-date">발송 1~2일 전 도착</span><span class="stp-now">지금</span></li>
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-send"/></svg><b class="stp-no">5</b></span><span class="stp-name">발송</span><span class="stp-date">11/27 희망</span><span class="stp-now">지금</span></li>
+                            <li class="stp"><span class="stp-ic"><svg class="ic"><use href="#i-chart"/></svg><b class="stp-no">6</b></span><span class="stp-name">리포트</span><span class="stp-date">발송 후 영업일 4일 안</span><span class="stp-now">지금</span></li>
+                        </ol>
+                        <p class="stepper-off-note">반려되었거나 취소된 신청이라 진행 단계를 멈췄어요.</p>
                     </section>
 
                     <!-- 반려 안내 -->
                     <section class="sec" id="rejectSection" data-show="REJECTED">
-                        <div class="sec-head"><div class="sec-title">반려 안내</div><span class="sec-sub">2026.11.13 16:20</span></div>
-                        <div class="reject-box">
-                            <div class="who">담당자 안내 (예시)</div>
-                            신한카드는 지역주택조합 업종 광고를 진행하지 않아 이 신청은 진행이 어렵습니다. 같은 내용으로 다른 매체에 다시 신청하시면 가능한지 확인해 드릴게요.
+                        <div class="sec-head"><div class="sec-title"><span class="ic-box red"><svg class="ic"><use href="#i-alert"/></svg></span>반려 안내</div><span class="sec-sub">2026.11.13 16:20</span></div>
+                        <div class="reject-card">
+                            <span class="ic-box sm red" style="background:#fff;"><svg class="ic"><use href="#i-msg"/></svg></span>
+                            <div><div class="who">담당자 안내 (예시)</div>신한카드는 지역주택조합 업종 광고를 진행하지 않아 이 신청은 진행이 어렵습니다. 같은 내용으로 다른 매체에 다시 신청하시면 가능한지 확인해 드릴게요.</div>
                         </div>
                         <div class="btn-row">
                             <a href="target-ad-apply.html?copyFrom=TA-20261110-003" class="btn btn-primary">다시 신청</a>
                             <a href="#timelineSection" class="btn btn-outline">질문 남기기</a>
                         </div>
-                        <ul class="note-list"><li>[다시 신청]을 누르면 이 신청 내용을 채운 신청서가 열립니다. 매체나 문구를 바꿔 접수해 주세요.</li></ul>
+                        <ul class="mt-notes"><li><svg class="ic"><use href="#i-info"/></svg>[다시 신청]을 누르면 이 신청 내용을 채운 신청서가 열립니다. 매체나 문구를 바꿔 접수해 주세요.</li></ul>
                     </section>
 
                     <!-- 취소 요청·취소 안내 -->
                     <section class="sec" id="cancelStatusSection" data-show="CANCEL_REQUESTED CANCELED">
-                        <div class="sec-head"><div class="sec-title">취소 안내</div></div>
-                        <div class="hold-box">
-                            <strong>취소 요청 (예시)</strong> · 2026.11.20 10:12 취소를 요청하셨습니다 (사유: 일정 변경). 담당자가 확인한 뒤 영업일 기준으로 결과를 안내해 드립니다. 취소가 확정되기 전까지는 발송이 진행될 수 있습니다.<br>
-                            <strong>취소 (예시)</strong> · 2026.11.21 취소가 확정되었습니다. 위약금 0원을 뺀 금액은 결제 수단으로 환불(카드 취소 / 가상계좌·전용계좌는 계좌 환불)<span class="tag-tbd">결정</span>해 드렸습니다. 결제 전 취소는 비용이 들지 않았다고 안내합니다.
+                        <div class="sec-head"><div class="sec-title"><span class="ic-box gray"><svg class="ic"><use href="#i-x"/></svg></span>취소 안내</div></div>
+                        <div class="mini-flow">
+                            <div class="mini-node"><span class="ic-box sm orange"><svg class="ic"><use href="#i-x"/></svg></span>취소 요청<small>2026.11.20 10:12 · 사유: 일정 변경 (예시)</small></div>
+                            <div class="mini-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="mini-node"><span class="ic-box sm blue"><svg class="ic"><use href="#i-hourglass"/></svg></span>담당자 확인<small>영업일 기준으로 결과 안내</small></div>
+                            <div class="mini-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="mini-node"><span class="ic-box sm"><svg class="ic"><use href="#i-receipt"/></svg></span>취소 확정 · 환불<small>위약금을 뺀 금액을 결제 수단으로<span class="tag-tbd">결정</span></small></div>
                         </div>
+                        <ul class="mt-notes"><li><svg class="ic"><use href="#i-alert"/></svg>취소가 확정되기 전까지는 발송이 진행될 수 있습니다.</li></ul>
+                        <details class="mt-fold">
+                            <summary><svg class="ic"><use href="#i-info"/></svg>안내 전문 보기<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+                            <div class="mt-fold-body">
+                                <div class="hold-box">
+                                    <strong>취소 요청 (예시)</strong> · 2026.11.20 10:12 취소를 요청하셨습니다 (사유: 일정 변경). 담당자가 확인한 뒤 영업일 기준으로 결과를 안내해 드립니다. 취소가 확정되기 전까지는 발송이 진행될 수 있습니다.<br>
+                                    <strong>취소 (예시)</strong> · 2026.11.21 취소가 확정되었습니다. 위약금 0원을 뺀 금액은 결제 수단으로 환불(카드 취소 / 가상계좌·전용계좌는 계좌 환불)<span class="tag-tbd">결정</span>해 드렸습니다. 결제 전 취소는 비용이 들지 않았다고 안내합니다.
+                                </div>
+                            </div>
+                        </details>
                     </section>
 
                     <!-- 신청 내용 -->
                     <section class="sec" id="summarySection" data-show="ALL">
                         <div class="sec-head">
-                            <div class="sec-title">신청 내용</div>
+                            <div class="sec-title"><span class="ic-box"><svg class="ic"><use href="#i-file"/></svg></span>신청 내용</div>
                             <span class="sec-sub">신청 양식으로 접수한 내용 (접수 시점 기준)</span>
                         </div>
-                        <dl class="sum-grid">
-                            <dt>매체</dt><dd>SKT (통신사 · 건당 100원 · 최소 20,000건)</dd>
-                            <dt>현장·캠페인명</dt><dd>동탄 한빛 오피스텔</dd>
-                            <dt>연령</dt><dd>30~49세 · 모자라면 25~54세까지 넓혀도 됨</dd>
-                            <dt>지역</dt><dd>경기 화성시, 경기 오산시 · 넓히지 않음</dd>
-                            <dt>발송 희망일</dt><dd>1순위 11/27(금) · 2순위 11/30(월) · 3순위 12/02(수)</dd>
-                            <dt>희망 발송 시각</dt><dd>1순위 11:00 · 2순위 11:30 <span class="muted" style="font-size:12.5px;">· 원하는 시각이 마감되면 가까운 시각으로 예약하고 안내드립니다.</span></dd>
-                            <dt>발송 건수</dt><dd>20,000건</dd>
-                            <dt>메시지</dt><dd>제목: 동탄 한빛 오피스텔 회사보유분 특별 공급 · 이미지 없음 · 링크 있음
-                                <div class="draft-box">동탄역 생활권, 전용 59㎡ 선착순 계약
+                        <div class="info-grid">
+                            <div class="info"><span class="ic-box sm"><svg class="ic"><use href="#i-phone"/></svg></span><div class="info-body"><span class="info-k">매체</span><span class="info-v">SKT</span><div class="ta-chips"><span class="ta-chip">통신사</span><span class="ta-chip">건당 100원</span><span class="ta-chip">최소 20,000건</span></div></div></div>
+                            <div class="info"><span class="ic-box sm"><svg class="ic"><use href="#i-hash"/></svg></span><div class="info-body"><span class="info-k">현장·캠페인명</span><span class="info-v">동탄 한빛 오피스텔</span></div></div>
+                            <div class="info"><span class="ic-box sm"><svg class="ic"><use href="#i-send"/></svg></span><div class="info-body"><span class="info-k">발송 건수</span><span class="info-v">20,000건</span></div></div>
+                            <div class="info wide" id="ageInfo"><span class="ic-box sm"><svg class="ic"><use href="#i-user"/></svg></span><div class="info-body"><span class="info-k">연령</span><span class="info-v">30~49세</span>
+                                <div class="age-bar" aria-hidden="true"><span class="track"></span><span class="wide" style="left:12.5%;width:75%;"></span><span class="core" style="left:25%;width:50%;"></span></div>
+                                <div class="age-labels" aria-hidden="true"><span style="left:12.5%;">25</span><span style="left:25%;">30</span><span style="left:75%;">49</span><span style="left:87.5%;">54</span></div>
+                                <div class="age-legend"><span><i></i>신청 30~49세</span><span><i class="d"></i>모자라면 25~54세까지 넓혀도 됨</span></div>
+                            </div></div>
+                            <div class="info"><span class="ic-box sm"><svg class="ic"><use href="#i-pin"/></svg></span><div class="info-body"><span class="info-k">지역</span><div class="ta-chips"><span class="ta-chip g">경기 화성시</span><span class="ta-chip g">경기 오산시</span></div><span class="info-sub"><span class="same-tag">넓히지 않음</span></span></div></div>
+                            <div class="info"><span class="ic-box sm"><svg class="ic"><use href="#i-calendar"/></svg></span><div class="info-body"><span class="info-k">발송 희망일</span><div class="ta-chips"><span class="ta-chip line"><b class="rank" style="background:var(--ta-green);">1</b>11/27(금)</span><span class="ta-chip line"><b class="rank">2</b>11/30(월)</span><span class="ta-chip line"><b class="rank">3</b>12/02(수)</span></div></div></div>
+                            <div class="info wide"><span class="ic-box sm"><svg class="ic"><use href="#i-clock"/></svg></span><div class="info-body"><span class="info-k">희망 발송 시각</span><div class="ta-chips"><span class="ta-chip line"><b class="rank" style="background:var(--ta-green);">1</b>11:00</span><span class="ta-chip line"><b class="rank">2</b>11:30</span></div><span class="info-sub">원하는 시각이 마감되면 가까운 시각으로 예약하고 안내드립니다.</span></div></div>
+                            <div class="info full"><span class="ic-box sm"><svg class="ic"><use href="#i-msg"/></svg></span><div class="info-body"><span class="info-k">메시지</span>
+                                <div class="msg-preview">
+                                    <div><span class="msg-title">제목: 동탄 한빛 오피스텔 회사보유분 특별 공급</span>
+                                        <div class="msg-bubble">동탄역 생활권, 전용 59㎡ 선착순 계약
 모델하우스: 동탄역 3번 출구
-분양 문의 1600-0000</div>
-                            </dd>
-                            <dt>동의</dt><dd>취소·환불 안내 동의 2026.11.10 15:02</dd>
-                        </dl>
+분양 문의 1600-0000</div></div>
+                                    <div class="ta-chips" style="flex-direction:column;align-items:flex-start;"><span class="ta-chip"><svg class="ic"><use href="#i-image"/></svg>이미지 없음</span><span class="ta-chip g"><svg class="ic"><use href="#i-link"/></svg>링크 있음</span></div>
+                                </div>
+                            </div></div>
+                            <div class="info full" style="padding:10px 14px;align-items:center;"><span class="ic-box sm"><svg class="ic"><use href="#i-check"/></svg></span><div class="info-body"><span class="info-k" style="margin:0;">동의 · 취소·환불 안내 동의 2026.11.10 15:02</span></div></div>
+                        </div>
                     </section>
 
                     <!-- 견적 준비 중 -->
                     <section class="sec" id="quotePending" data-show="RECEIVED QUOTE_PREPARING">
-                        <div class="sec-head"><div class="sec-title">견적</div></div>
-                        <div class="pending-box"><span>ⓘ</span><div><strong>담당자가 대상 인원(모수)과 견적을 확인하고 있어요.</strong><br>견적은 담당자가 확인·승인한 뒤에 이 화면에 나타나고, 알려 드립니다. 그 전까지는 언제든 비용 없이 신청을 취소할 수 있어요.</div></div>
+                        <div class="sec-head"><div class="sec-title"><span class="ic-box blue"><svg class="ic"><use href="#i-receipt"/></svg></span>견적</div></div>
+                        <div class="pending-flow" aria-hidden="true">
+                            <div class="pending-node"><span class="ic-box sm"><svg class="ic"><use href="#i-check"/></svg></span>신청 접수<small>완료</small></div>
+                            <div class="pending-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="pending-node cur"><span class="ic-box sm blue" style="background:#fff;"><svg class="ic"><use href="#i-users"/></svg></span>대상 인원 · 견적 확인<small>매체 · 담당자 확인 중</small></div>
+                            <div class="pending-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="pending-node"><span class="ic-box sm gray"><svg class="ic"><use href="#i-receipt"/></svg></span>견적 안내<small>담당자 승인 뒤</small></div>
+                        </div>
+                        <div class="pending-box"><svg class="ic" style="width:18px;height:18px;margin-top:2px;"><use href="#i-info"/></svg><div><strong>담당자가 대상 인원(모수)과 견적을 확인하고 있어요.</strong><br>견적은 담당자가 확인·승인한 뒤에 이 화면에 나타나고, 알려 드립니다. 그 전까지는 언제든 비용 없이 신청을 취소할 수 있어요.</div></div>
                     </section>
 
                     <!-- 견적 -->
                     <section class="sec" id="quoteSection" data-show="QUOTE_READY COPY_CONFIRM SEND_READY SENT REPORTED CANCEL_REQUESTED">
                         <div class="sec-head">
-                            <div class="sec-title">견적</div>
+                            <div class="sec-title"><span class="ic-box"><svg class="ic"><use href="#i-receipt"/></svg></span>견적</div>
                             <span class="quote-meta">안내 2026.11.13 17:45</span>
                         </div>
-                        <div class="approve-note">✓ 담당자가 확인·승인한 견적입니다.</div>
-                        <div class="tbl-wrap">
-                            <table class="tbl">
-                                <thead><tr><th>매체</th><th>신청 건수</th><th>가능 인원</th><th>견적 건수</th><th>확정 발송일 · 시각</th></tr></thead>
-                                <tbody>
-                                    <tr><td><span class="media-name">SKT<small>장문 문자</small></span></td><td>20,000</td><td>23,000</td><td><strong>20,000</strong></td><td>11/27(금) 11:30</td></tr>
-                                </tbody>
-                            </table>
+                        <div class="approve-note"><svg class="ic" style="width:16px;height:16px;"><use href="#i-shield"/></svg>담당자가 확인·승인한 견적입니다.</div>
+                        <div class="q-kpis" id="quoteKpis">
+                            <div class="q-kpi"><span class="ic-box sm gray"><svg class="ic"><use href="#i-file"/></svg></span><div><span class="t">신청 건수</span><span class="n">20,000<small>건</small></span></div></div>
+                            <div class="q-kpi"><span class="ic-box sm blue"><svg class="ic"><use href="#i-users"/></svg></span><div><span class="t">가능 인원 (SKT 장문 문자)</span><span class="n">23,000<small>명</small></span></div></div>
+                            <div class="q-kpi key"><span class="ic-box sm" style="background:#fff;"><svg class="ic"><use href="#i-send"/></svg></span><div><span class="t">견적 건수</span><span class="n">20,000<small>건</small></span></div></div>
+                            <div class="q-kpi"><span class="ic-box sm orange"><svg class="ic"><use href="#i-calendar"/></svg></span><div><span class="t">확정 발송일 · 시각</span><span class="n">11/27(금) 11:30</span></div></div>
                         </div>
-                        <div class="final-target" id="finalTarget">
-                            <h5>최종 대상 조건 (이 조건으로 예약합니다)</h5>
-                            <dl>
-                                <dt>연령</dt><dd><s>30~49세</s>25~54세<span class="wide-tag">넓힘</span></dd>
-                                <dt>지역</dt><dd>경기 화성시, 경기 오산시<span class="same-tag">신청 그대로</span></dd>
-                                <dt>가능 인원</dt><dd>23,000명 <span class="muted" style="font-weight:400;">(신청 조건으로는 17,000명 · 최소 20,000건에 못 미쳐 연령을 넓혔어요, 예시)</span></dd>
-                            </dl>
+                        <div class="ft-box" id="finalTarget">
+                            <h5><svg class="ic"><use href="#i-filter"/></svg>최종 대상 조건 (이 조건으로 예약합니다)</h5>
+                            <div class="ft-rows">
+                                <div class="ft-row"><div class="ft-k">연령<span class="wide-tag">넓힘</span></div><div class="ft-v"><s>30~49세</s>25~54세</div>
+                                    <div class="age-bar" aria-hidden="true"><span class="track"></span><span class="final" style="left:12.5%;width:75%;"></span><span class="core old" style="left:25%;width:50%;"></span></div>
+                                    <div class="age-legend"><span><i class="g"></i>신청 30~49세</span><span><i></i>넓힌 뒤 25~54세</span></div>
+                                </div>
+                                <div class="ft-row"><div class="ft-k">지역<span class="same-tag">신청 그대로</span></div><div class="ft-v">경기 화성시, 경기 오산시</div>
+                                    <div class="ta-chips" style="margin-top:8px;"><span class="ta-chip g"><svg class="ic"><use href="#i-pin"/></svg>경기 화성시</span><span class="ta-chip g"><svg class="ic"><use href="#i-pin"/></svg>경기 오산시</span></div>
+                                </div>
+                                <div class="ft-row"><div class="ft-k">가능 인원<span class="ex-mark">예시</span></div><div class="ft-v">23,000명</div>
+                                    <div class="cnt-bars" aria-hidden="true">
+                                        <div class="cnt-bar"><span>신청 조건</span><div class="cnt-track"><i style="width:68%;"></i><span class="cnt-min" style="left:80%;"></span></div><b>17,000</b></div>
+                                        <div class="cnt-bar"><span>넓힌 뒤</span><div class="cnt-track"><i class="g" style="width:92%;"></i><span class="cnt-min" style="left:80%;"></span></div><b>23,000</b></div>
+                                    </div>
+                                    <div class="cnt-min-label">주황 점선 = 매체 최소 20,000건</div>
+                                </div>
+                            </div>
+                            <p class="ft-note">신청 조건으로는 17,000명 · 최소 20,000건에 못 미쳐 연령을 넓혔어요 (예시)</p>
                         </div>
-                        <div class="booked-note" id="bookedTimeNote"><span>ⓘ</span><div><strong>예약 결과 확정 시각</strong> · 1순위 11:00이 마감되어 가까운 11:30으로 예약했어요. (예시)</div></div>
-                        <div class="amount-grid">
-                            <div class="amount"><div class="t">발송 금액 (부가세 별도)</div><div class="n">0,000,000원</div></div>
-                            <div class="amount"><div class="t">+ 부가세 10%</div><div class="n">000,000원</div></div>
-                            <div class="amount total"><div class="t">= 결제 금액</div><div class="n">0,000,000원</div></div>
+                        <div class="booked-note" id="bookedTimeNote"><svg class="ic" style="width:16px;height:16px;margin-top:1px;"><use href="#i-clock"/></svg><div><strong>예약 결과 확정 시각</strong> · 1순위 11:00이 마감되어 가까운 11:30으로 예약했어요. (예시)</div></div>
+                        <div class="calc" id="quoteCalc">
+                            <div class="calc-box"><span class="t"><svg class="ic"><use href="#i-send"/></svg>발송 금액 (부가세 별도)</span><span class="n">0,000,000원</span></div>
+                            <div class="calc-op">+</div>
+                            <div class="calc-box"><span class="t"><svg class="ic"><use href="#i-percent"/></svg>부가세 10%</span><span class="n">000,000원</span></div>
+                            <div class="calc-op">=</div>
+                            <div class="calc-box total"><span class="t"><svg class="ic"><use href="#i-receipt"/></svg>결제 금액</span><span class="n">0,000,000원</span></div>
                         </div>
-                        <ul class="note-list">
-                            <li>가능 인원은 매체가 조건에 맞춰 확인한 인원입니다. 모자라면 신청 때 적어 주신 범위와 순서 안에서만 넓히고, 넓힌 조건과 건수를 위 '최종 대상 조건'에 보여 드립니다.</li>
-                            <li>정산은 실제로 발송에 성공한 건 기준입니다. 대상 인원·검토 결과·발송 성과는 미리 약속드릴 수 없습니다.</li>
+                        <ul class="mt-notes">
+                            <li><svg class="ic"><use href="#i-users"/></svg>가능 인원은 매체가 조건에 맞춰 확인한 인원입니다. 모자라면 신청 때 적어 주신 범위와 순서 안에서만 넓히고, 넓힌 조건과 건수를 위 '최종 대상 조건'에 보여 드립니다.</li>
+                            <li><svg class="ic"><use href="#i-info"/></svg>정산은 실제로 발송에 성공한 건 기준입니다. 대상 인원·검토 결과·발송 성과는 미리 약속드릴 수 없습니다.</li>
                         </ul>
                     </section>
 
                     <!-- 결제 (이니시스 PG, 견적 금액 고정) -->
                     <section class="sec highlight" id="paySection" data-show="QUOTE_READY">
                         <div class="sec-head">
-                            <div class="sec-title">결제</div>
+                            <div class="sec-title"><span class="ic-box orange"><svg class="ic"><use href="#i-card"/></svg></span>결제</div>
                             <span class="sec-sub">견적 금액으로 결제합니다 (금액은 바꿀 수 없어요)</span>
                         </div>
-                        <div class="amount-grid" style="margin-top:0;">
-                            <div class="amount"><div class="t">발송 금액 (부가세 별도)</div><div class="n">0,000,000원</div></div>
-                            <div class="amount"><div class="t">+ 부가세 10%</div><div class="n">000,000원</div></div>
-                            <div class="amount total"><div class="t">= 결제 금액 (합계)</div><div class="n">0,000,000원</div></div>
-                        </div>
-                        <div class="point-use" id="pointUse">
-                            <div class="point-use-head">
-                                <label><input type="checkbox" id="usePoint">포인트·마일리지 사용</label>
-                                <span class="badge-gray">보유 포인트를 먼저 쓰고 남은 금액만 결제해요</span>
-                            </div>
-                            <div class="point-use-body off" id="pointUseBody">
-                                <span>보유 마일리지 <b>0,000P</b></span>
-                                <span>보유 포인트 <b>0,000P</b></span>
-                                <span>사용할 금액 <input type="text" inputmode="numeric" class="ta-input" id="pointAmount" placeholder="0" aria-label="사용할 금액"> 원</span>
-                            </div>
-                            <div class="point-use-note" id="pointUseNote" hidden>마일리지 → 포인트 순으로 차감하고, 남은 금액을 카드·가상계좌·전용계좌로 결제합니다.</div>
-                        </div>
-                        <div class="pay-label">결제 수단 (남은 금액)</div>
-                        <div class="pay-methods" id="payMethods">
-                            <label class="pay-method"><input type="radio" name="payMethod" value="CARD" checked>신용카드</label>
-                            <label class="pay-method"><input type="radio" name="payMethod" value="VBANK">가상계좌</label>
-                            <label class="pay-method"><input type="radio" name="payMethod" value="DEDICATED">전용계좌</label>
-                        </div>
-                        <div class="vbank-note" id="vbankNote" hidden>가상계좌를 고르면 결제 금액으로 계좌가 발급됩니다. 기한 안에 입금하시면 입금이 확인되는 대로 결제가 완료되고 다음 단계로 넘어갑니다. (기존 가상계좌 발급 화면과 같은 흐름)</div>
-                        <div class="vbank-note" id="dedicatedNote" hidden>전용계좌는 사업자·선거회원 전용 결제 수단입니다. 회원님의 톡벨 전용계좌로 결제 금액을 입금하시면 입금이 확인되는 대로 결제가 완료되고 다음 단계로 넘어갑니다. 전용계좌가 없으면 충전 화면에서 먼저 발급해 주세요. (기존 전용계좌와 같음)</div>
-                        <div class="due-line">결제 기한: <strong>○월 ○일까지</strong><span class="tag-tbd">정할 것</span> - 기한이 지나면 발송일이 바뀔 수 있습니다.</div>
-                        <label class="agree-line" id="finalTargetAgreeLine"><input type="checkbox" id="finalTargetAgree" onchange="document.getElementById('payBtn').disabled = !this.checked">위 견적의 최종 대상 조건(넓힌 조건 포함)·건수·발송 일정을 확인했습니다.</label>
-                        <div class="btn-row" id="payActions">
-                            <button type="button" class="btn btn-primary" id="payBtn" disabled onclick="openPayModal()">결제하기</button>
-                            <button type="button" class="btn btn-outline" onclick="toggleForm('changeForm')">조건 변경 요청</button>
-                        </div>
-                        <div class="inline-form" id="changeForm">
-                            <label for="changeText">바꾸고 싶은 조건</label>
-                            <textarea class="ta-textarea" id="changeText" placeholder="예: 발송일을 11/30(월)로 바꿀 수 있나요?"></textarea>
-                            <div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="toggleForm('changeForm')">닫기</button><button type="button" class="btn btn-primary btn-sm">변경 요청 보내기</button></div>
-                        </div>
-                        <ul class="note-list">
-                            <li>결제 전에는 오른쪽 위 [신청 취소]로 비용 없이 취소할 수 있습니다.</li>
-                            <li>결제(최종 승인) 후에는 매체 예약이 진행되어 고객 사정에 따른 취소는 받지 않는 것이 원칙입니다.</li>
-                        </ul>
+                        <ol class="pay-steps">
+                            <li class="pay-step"><span class="pay-step-no">1</span><div>
+                                <div class="pay-step-t">포인트·마일리지 먼저 쓰기<span class="badge-gray">보유 포인트를 먼저 쓰고 남은 금액만 결제해요</span></div>
+                                <div class="point-use" id="pointUse">
+                                    <div class="point-use-head">
+                                        <label><input type="checkbox" id="usePoint">포인트·마일리지 사용</label>
+                                    </div>
+                                    <div class="point-use-body off" id="pointUseBody">
+                                        <span><svg class="ic" style="width:15px;height:15px;vertical-align:-3px;color:var(--ta-blue);"><use href="#i-point"/></svg> 보유 마일리지 <b>0,000P</b></span>
+                                        <span><svg class="ic" style="width:15px;height:15px;vertical-align:-3px;color:var(--ta-blue);"><use href="#i-point"/></svg> 보유 포인트 <b>0,000P</b></span>
+                                        <span>사용할 금액 <input type="text" inputmode="numeric" class="ta-input" id="pointAmount" placeholder="0" aria-label="사용할 금액"> 원</span>
+                                    </div>
+                                    <div class="point-use-note" id="pointUseNote" hidden>마일리지 → 포인트 순으로 차감하고, 남은 금액을 카드·가상계좌·전용계좌로 결제합니다.</div>
+                                </div>
+                                <div class="calc" id="payCalc">
+                                    <div class="calc-box"><span class="t"><svg class="ic"><use href="#i-receipt"/></svg>결제 금액 (합계, 부가세 포함)</span><span class="n">0,000,000원</span></div>
+                                    <div class="calc-op">−</div>
+                                    <div class="calc-box point"><span class="t"><svg class="ic"><use href="#i-point"/></svg>포인트·마일리지 사용</span><span class="n" id="payCalcPoint">0원</span></div>
+                                    <div class="calc-op">=</div>
+                                    <div class="calc-box remain"><span class="t"><svg class="ic"><use href="#i-card"/></svg>남은 결제액 (결제 수단으로)</span><span class="n" id="payCalcRemain">0,000,000원</span></div>
+                                </div>
+                            </div></li>
+                            <li class="pay-step"><span class="pay-step-no">2</span><div>
+                                <div class="pay-step-t">결제 수단 (남은 금액)</div>
+                                <div class="pay-methods" id="payMethods">
+                                    <label class="pay-method"><input type="radio" name="payMethod" value="CARD" checked><svg class="ic"><use href="#i-card"/></svg><span>신용카드<small>승인되면 바로 완료</small></span></label>
+                                    <label class="pay-method"><input type="radio" name="payMethod" value="VBANK"><svg class="ic"><use href="#i-bank"/></svg><span>가상계좌<small>발급 후 입금 확인</small></span></label>
+                                    <label class="pay-method"><input type="radio" name="payMethod" value="DEDICATED"><svg class="ic"><use href="#i-wallet"/></svg><span>전용계좌<small>사업자·선거회원 전용</small></span></label>
+                                </div>
+                                <div class="vbank-note" id="vbankNote" hidden>가상계좌를 고르면 결제 금액으로 계좌가 발급됩니다. 기한 안에 입금하시면 입금이 확인되는 대로 결제가 완료되고 다음 단계로 넘어갑니다. (기존 가상계좌 발급 화면과 같은 흐름)</div>
+                                <div class="vbank-note" id="dedicatedNote" hidden>전용계좌는 사업자·선거회원 전용 결제 수단입니다. 회원님의 톡벨 전용계좌로 결제 금액을 입금하시면 입금이 확인되는 대로 결제가 완료되고 다음 단계로 넘어갑니다. 전용계좌가 없으면 충전 화면에서 먼저 발급해 주세요. (기존 전용계좌와 같음)</div>
+                            </div></li>
+                            <li class="pay-step"><span class="pay-step-no">3</span><div>
+                                <div class="pay-step-t">확인하고 결제</div>
+                                <div class="due-line" style="margin-top:0;"><svg class="ic" style="width:15px;height:15px;vertical-align:-3px;"><use href="#i-calendar"/></svg> 결제 기한: <strong>○월 ○일까지</strong><span class="tag-tbd">정할 것</span> - 기한이 지나면 발송일이 바뀔 수 있습니다.</div>
+                                <label class="check-card" id="finalTargetAgreeLine" style="margin-top:10px;"><input type="checkbox" id="finalTargetAgree" onchange="document.getElementById('payBtn').disabled = !this.checked">위 견적의 최종 대상 조건(넓힌 조건 포함)·건수·발송 일정을 확인했습니다.</label>
+                                <div class="btn-row" id="payActions">
+                                    <button type="button" class="btn btn-primary" id="payBtn" disabled onclick="openPayModal()">결제하기</button>
+                                    <button type="button" class="btn btn-outline" onclick="toggleForm('changeForm')">조건 변경 요청</button>
+                                </div>
+                                <div class="inline-form" id="changeForm">
+                                    <label for="changeText">바꾸고 싶은 조건</label>
+                                    <textarea class="ta-textarea" id="changeText" placeholder="예: 발송일을 11/30(월)로 바꿀 수 있나요?"></textarea>
+                                    <div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="toggleForm('changeForm')">닫기</button><button type="button" class="btn btn-primary btn-sm">변경 요청 보내기</button></div>
+                                </div>
+                            </div></li>
+                        </ol>
+                        <details class="mt-fold" id="payCancelFold">
+                            <summary><svg class="ic"><use href="#i-info"/></svg>취소 안내 · 결제 전에는 비용 없이 취소, 결제 후에는 원칙상 취소 불가<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+                            <div class="mt-fold-body"><ul>
+                                <li>결제 전에는 오른쪽 위 [신청 취소]로 비용 없이 취소할 수 있습니다.</li>
+                                <li>결제(최종 승인) 후에는 매체 예약이 진행되어 고객 사정에 따른 취소는 받지 않는 것이 원칙입니다.</li>
+                            </ul></div>
+                        </details>
                     </section>
 
                     <!-- 수정 문구 확인 -->
                     <section class="sec highlight" id="copyConfirmSection" data-show="COPY_CONFIRM">
                         <div class="sec-head">
-                            <div class="sec-title">수정 문구 확인</div>
+                            <div class="sec-title"><span class="ic-box orange"><svg class="ic"><use href="#i-pen"/></svg></span>수정 문구 확인</div>
                             <span class="sec-sub">매체 가이드에 맞춰 고친 문구 · 2026.11.19 11:05</span>
                         </div>
-                        <div class="cmp-grid">
-                            <div class="cmp-col"><h5>원래 문구 (신청 때)</h5><div class="cmp-body">동탄역 생활권, 전용 59㎡ 선착순 계약
+                        <div class="cmp-flow">
+                            <div class="cmp-col"><h5><svg class="ic"><use href="#i-file"/></svg>원래 문구 (신청 때)</h5><div class="cmp-body">동탄역 생활권, 전용 59㎡ 선착순 계약
 <del>동탄 최저 분양가, 입주 즉시 시세 차익 보장</del>
 모델하우스: 동탄역 3번 출구
 분양 문의 1600-0000</div></div>
-                            <div class="cmp-col new"><h5>수정 문구 (매체 가이드 반영)</h5><div class="cmp-body">동탄역 생활권, 전용 59㎡ 선착순 계약
+                            <div class="cmp-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="cmp-col new"><h5><svg class="ic"><use href="#i-pen"/></svg>수정 문구 (매체 가이드 반영)</h5><div class="cmp-body">동탄역 생활권, 전용 59㎡ 선착순 계약
 <ins>회사보유분 특별 공급</ins>
 모델하우스: 동탄역 3번 출구
 분양 문의 1600-0000</div></div>
                         </div>
-                        <div class="staff-memo"><b>담당자 메모 (예시)</b> · 최저가·수익 보장 표현은 매체에서 쓸 수 없어 고쳤습니다. 이 문구로 확정하시면 그대로 매체에 전달합니다.</div>
-                        <div class="test-rules" id="copyRules">
-                            <div class="test-rule"><b>고칠 수 있는 것</b>오타만 고칠 수 있어요. 금액을 바꾸거나 문구를 더하는 수정은 대부분의 매체에서 할 수 없습니다.</div>
-                            <div class="test-rule due"><b>확인 · 수정 요청 마감</b><strong>발송 7일 전까지</strong> (이 신청: 11/20(금)까지) — 그 뒤에 주신 수정은 반영되지 않을 수 있어요.</div>
+                        <div class="cmp-legend"><span><del>빨간 줄</del> 원래 문구에서 빠진 부분</span><span><ins>주황 바탕</ins> 새로 바뀐 부분</span></div>
+                        <div class="memo-card"><span class="ic-box sm gray" style="background:#fff;"><svg class="ic"><use href="#i-msg"/></svg></span><div><b>담당자 메모 (예시)</b> · 최저가·수익 보장 표현은 매체에서 쓸 수 없어 고쳤습니다. 이 문구로 확정하시면 그대로 매체에 전달합니다.</div></div>
+                        <div class="rule-cards" id="copyRules">
+                            <div class="rule-card"><span class="ic-box sm"><svg class="ic"><use href="#i-pen"/></svg></span><div><b>고칠 수 있는 것</b>오타만 고칠 수 있어요. 금액을 바꾸거나 문구를 더하는 수정은 대부분의 매체에서 할 수 없습니다.</div></div>
+                            <div class="rule-card due"><span class="ic-box sm orange" style="background:#fff;"><svg class="ic"><use href="#i-calendar"/></svg></span><div><b>확인 · 수정 요청 마감</b><strong>발송 7일 전까지</strong> (이 신청: 11/20(금)까지) - 그 뒤에 주신 수정은 반영되지 않을 수 있어요.<br><span class="ta-dday"><svg class="ic"><use href="#i-clock"/></svg>D-7 · 11/20(금)</span></div></div>
                         </div>
                         <div class="btn-row" id="copyActions">
                             <button type="button" class="btn btn-primary" onclick="alert('이 문구로 확정했습니다. 매체에 전달합니다. (목업)')">이 문구로 확정</button>
@@ -524,33 +554,48 @@
                             <textarea class="ta-textarea" id="copyFixText" placeholder="예: '모델하우스'가 '모델하우수'로 되어 있어요. 오타를 고쳐 주세요."></textarea>
                             <div class="btn-row"><button type="button" class="btn btn-outline btn-sm" onclick="toggleForm('copyFixForm')">닫기</button><button type="button" class="btn btn-primary btn-sm">수정 요청 보내기</button></div>
                         </div>
-                        <ul class="note-list"><li>확정하기 전에는 발송하지 않습니다. 다시 수정을 요청하면 담당자가 매체와 확인한 뒤 새 수정 문구를 보내 드립니다.</li><li>확정한 문구로 테스트 발송본(캡처·원문)을 만들어, 늦어도 발송 1~2일 전까지 보내 드립니다.</li></ul>
+                        <ul class="mt-notes"><li><svg class="ic"><use href="#i-info"/></svg>확정하기 전에는 발송하지 않습니다. 다시 수정을 요청하면 담당자가 매체와 확인한 뒤 새 수정 문구를 보내 드립니다.</li><li><svg class="ic"><use href="#i-eye"/></svg>확정한 문구로 테스트 발송본(캡처·원문)을 만들어, 늦어도 발송 1~2일 전까지 보내 드립니다.</li></ul>
                     </section>
 
                     <!-- 테스트 발송 확인 -->
                     <section class="sec" id="testCheckSection" data-show="SEND_READY SENT REPORTED">
                         <div class="sec-head">
-                            <div class="sec-title">테스트 발송 확인</div>
+                            <div class="sec-title"><span class="ic-box orange"><svg class="ic"><use href="#i-eye"/></svg></span>테스트 발송 확인</div>
                             <span class="sec-sub">테스트 발송본(문구 캡처 · 원문) · 2026.11.19 15:20 등록</span>
                         </div>
-                        <div class="test-grid">
-                            <div class="test-card"><div class="test-img">SKT 테스트 발송본<br>(문구 캡처 이미지)</div><div class="test-meta"><strong>SKT · 장문 문자</strong><span>문구 캡처 · 11/19</span></div></div>
-                            <div class="test-raw" style="grid-column: span 2;"><h5>원문 (발송될 문구 그대로)</h5><pre>(광고)[SKT] 동탄 한빛 오피스텔 회사보유분 특별 공급
+                        <div class="test-wrap">
+                            <div>
+                                <div class="phone-frame"><div class="phone-screen"><div class="phone-top">SKT 테스트 발송본</div><div class="phone-shot"><svg class="ic"><use href="#i-image"/></svg>SKT 테스트 발송본<br>(문구 캡처 이미지)</div></div></div>
+                                <div class="phone-meta"><strong>SKT · 장문 문자</strong>문구 캡처 · 11/19</div>
+                            </div>
+                            <div>
+                                <div class="test-raw"><h5><svg class="ic"><use href="#i-file"/></svg>원문 (발송될 문구 그대로)</h5><pre>(광고)[SKT] 동탄 한빛 오피스텔 회사보유분 특별 공급
 동탄역 생활권, 전용 59㎡ 선착순 계약
 회사보유분 특별 공급
 모델하우스: 동탄역 3번 출구
 분양 문의 1600-0000
 무료수신거부 080-000-0000</pre></div>
+                                <div class="check-list" id="testCheckList">
+                                    <div class="check-list-t"><svg class="ic"><use href="#i-check"/></svg>캡처 · 원문에서 꼭 볼 것</div>
+                                    <div class="ta-chips">
+                                        <span class="ta-chip line"><svg class="ic"><use href="#i-tick"/></svg>확정한 문구 그대로인지</span>
+                                        <span class="ta-chip line"><svg class="ic"><use href="#i-tick"/></svg>전화번호</span>
+                                        <span class="ta-chip line"><svg class="ic"><use href="#i-tick"/></svg>링크</span>
+                                        <span class="ta-chip line"><svg class="ic"><use href="#i-tick"/></svg>날짜</span>
+                                        <span class="ta-chip line"><svg class="ic"><use href="#i-tick"/></svg>금액</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="test-rules" id="testRules">
-                            <div class="test-rule"><b>이 단계에서 보는 것</b>확정한 문구가 그대로 나갔는지 보는 최종 확인이에요. 문구는 앞의 '수정 문구 확인'에서 이미 확정했습니다.</div>
-                            <div class="test-rule"><b>언제 오나요</b>테스트 발송본은 문구 확정 후, 늦어도 발송 1~2일 전까지 옵니다.</div>
+                        <div class="rule-cards" id="testRules">
+                            <div class="rule-card"><span class="ic-box sm"><svg class="ic"><use href="#i-eye"/></svg></span><div><b>이 단계에서 보는 것</b>확정한 문구가 그대로 나갔는지 보는 최종 확인이에요. 문구는 앞의 '수정 문구 확인'에서 이미 확정했습니다.</div></div>
+                            <div class="rule-card"><span class="ic-box sm blue"><svg class="ic"><use href="#i-calendar"/></svg></span><div><b>언제 오나요</b>테스트 발송본은 문구 확정 후, 늦어도 발송 1~2일 전까지 옵니다.</div></div>
                         </div>
-                        <div class="resp-box">
-                            <span>⚠</span>
+                        <div class="resp-card">
+                            <span class="ic-box sm red" style="background:#fff;"><svg class="ic"><use href="#i-alert"/></svg></span>
                             <div><b>문구와 데이터(전화번호·링크·날짜·금액) 오류 확인은 광고주 책임입니다.</b><br>발송을 진행한 뒤에는 고칠 수 없으니 테스트 발송본(캡처·원문)을 꼭 확인해 주세요.</div>
                         </div>
-                        <label class="agree-line"><input type="checkbox" id="testAgree" onchange="document.getElementById('testOkBtn').disabled = !this.checked">테스트 발송본을 확인했고, 오류 확인 책임이 광고주에게 있음을 이해했습니다.</label>
+                        <label class="check-card" style="margin-top:12px;"><input type="checkbox" id="testAgree" onchange="document.getElementById('testOkBtn').disabled = !this.checked">테스트 발송본을 확인했고, 오류 확인 책임이 광고주에게 있음을 이해했습니다.</label>
                         <div class="btn-row" id="testActions">
                             <button type="button" class="btn btn-primary" id="testOkBtn" disabled onclick="alert('발송 진행을 요청했습니다. (목업)')">이상 없음, 발송 진행</button>
                             <button type="button" class="btn btn-outline" onclick="toggleForm('testFixForm')">수정 요청</button>
@@ -566,43 +611,49 @@
                     <!-- 결과 리포트 -->
                     <section class="sec" id="reportSection" data-show="SENT REPORTED">
                         <div class="sec-head">
-                            <div class="sec-title">발송 결과 리포트</div>
+                            <div class="sec-title"><span class="ic-box"><svg class="ic"><use href="#i-chart"/></svg></span>발송 결과 리포트</div>
                             <span class="sec-sub">리포트 도착 2026.12.03 · 발송 후 영업일 4일 안에 드립니다</span>
                         </div>
-                        <div class="report-kpis">
-                            <div class="kpi"><div class="t">발송 건수</div><div class="n">20,000</div></div>
-                            <div class="kpi"><div class="t">성공 건수</div><div class="n">00,000</div></div>
-                            <div class="kpi"><div class="t">클릭 수</div><div class="n">0,000</div></div>
-                            <div class="kpi"><div class="t">클릭률</div><div class="n">0.0%</div></div>
+                        <div class="r-kpis">
+                            <div class="r-kpi"><span class="ic-box sm"><svg class="ic"><use href="#i-send"/></svg></span><div><span class="t">발송 건수</span><span class="n">20,000</span></div></div>
+                            <div class="r-kpi"><span class="ic-box sm"><svg class="ic"><use href="#i-check"/></svg></span><div><span class="t">성공 건수</span><span class="n">00,000</span></div></div>
+                            <div class="r-kpi"><span class="ic-box sm blue"><svg class="ic"><use href="#i-click"/></svg></span><div><span class="t">클릭 수</span><span class="n">0,000</span></div></div>
+                            <div class="r-kpi"><span class="ic-box sm blue"><svg class="ic"><use href="#i-percent"/></svg></span><div><span class="t">클릭률</span><span class="n">0.0%</span></div></div>
+                        </div>
+                        <div class="funnel" id="reportFunnel">
+                            <div class="funnel-t">발송 → 성공 → 클릭<span class="ex-mark">막대 길이는 예시</span></div>
+                            <div class="funnel-row"><span>발송</span><div class="funnel-track"><i style="width:100%;"></i></div><b>20,000</b></div>
+                            <div class="funnel-row"><span>성공</span><div class="funnel-track"><i class="s" style="width:90%;"></i></div><b>00,000</b></div>
+                            <div class="funnel-row"><span>클릭</span><div class="funnel-track"><i class="c" style="width:12%;"></i></div><b>0,000</b></div>
                         </div>
                         <div class="tbl-wrap">
                             <table class="tbl">
                                 <thead><tr><th>매체</th><th>발송일</th><th>발송 건수</th><th>성공 건수</th><th>성공률</th><th>클릭 수</th><th>클릭률</th></tr></thead>
                                 <tbody>
                                     <tr><td class="media-name">SKT</td><td>11/27(금)</td><td>20,000</td><td>00,000</td><td>00.0%</td><td>0,000</td><td>0.0%</td></tr>
-                                    <tr class="example"><td class="media-name">삼성카드<span class="ex-tag">클릭 미제공 매체 예시</span></td><td>—</td><td>30,000</td><td>00,000</td><td>00.0%</td><td><span class="na">미제공</span></td><td><span class="na">미제공</span></td></tr>
+                                    <tr class="example"><td class="media-name">삼성카드<span class="ex-tag">클릭 미제공 매체 예시</span></td><td>-</td><td>30,000</td><td>00,000</td><td>00.0%</td><td><span class="na">미제공</span></td><td><span class="na">미제공</span></td></tr>
                                 </tbody>
                             </table>
                         </div>
-                        <ul class="note-list">
-                            <li>신한·BC·하나·삼성·현대카드 등은 매체에서 클릭 수를 제공하지 않아 "미제공"으로 표시합니다.</li>
-                            <li>링크가 없던 신청은 클릭 수 대신 "링크 없음"으로 표시합니다. 정산은 성공 건수 기준입니다.</li>
+                        <ul class="mt-notes">
+                            <li><svg class="ic"><use href="#i-info"/></svg>신한·BC·하나·삼성·현대카드 등은 매체에서 클릭 수를 제공하지 않아 "미제공"으로 표시합니다.</li>
+                            <li><svg class="ic"><use href="#i-link"/></svg>링크가 없던 신청은 클릭 수 대신 "링크 없음"으로 표시합니다. 정산은 성공 건수 기준입니다.</li>
                         </ul>
                         <div class="report-files">
-                            <button type="button" class="btn btn-outline btn-sm">리포트 엑셀 받기 (.xlsx)</button>
+                            <button type="button" class="btn btn-outline btn-sm"><svg class="ic" style="width:15px;height:15px;vertical-align:-3px;"><use href="#i-download"/></svg> 리포트 엑셀 받기 (.xlsx)</button>
                         </div>
                     </section>
 
                     <!-- 톡벨 안내 타임라인 -->
                     <section class="sec" id="timelineSection" data-show="ALL">
                         <div class="sec-head">
-                            <div class="sec-title">톡벨 안내</div>
+                            <div class="sec-title"><span class="ic-box blue"><svg class="ic"><use href="#i-msg"/></svg></span>톡벨 안내</div>
                             <span class="sec-sub">이 신청으로 받은 안내와 내 답변 (최신순)</span>
                         </div>
                         <ul class="timeline">
-                            <li class="tl"><div class="tl-head"><span class="ch">문자</span><span class="ch">메일</span>2026.11.13 17:45</div><div class="tl-body">견적이 준비되었습니다. 마이페이지에서 확인하고 결제해 주세요. (신용카드·가상계좌·전용계좌)</div></li>
-                            <li class="tl"><div class="tl-head"><span class="ch">마이페이지</span>2026.11.11 10:20</div><div class="tl-body">매체에 대상 인원 확인을 요청했습니다. 견적이 준비되면 알려 드립니다.</div></li>
-                            <li class="tl"><div class="tl-head"><span class="ch">메일</span>2026.11.10 15:02</div><div class="tl-body">신청이 접수되었습니다. 접수번호 TA-20261110-003</div></li>
+                            <li class="tl"><div class="tl-head"><span class="ch"><svg class="ic"><use href="#i-phone"/></svg>문자</span><span class="ch"><svg class="ic"><use href="#i-mail"/></svg>메일</span>2026.11.13 17:45</div><div class="tl-body">견적이 준비되었습니다. 마이페이지에서 확인하고 결제해 주세요. (신용카드·가상계좌·전용계좌)</div></li>
+                            <li class="tl"><div class="tl-head"><span class="ch"><svg class="ic"><use href="#i-user"/></svg>마이페이지</span>2026.11.11 10:20</div><div class="tl-body">매체에 대상 인원 확인을 요청했습니다. 견적이 준비되면 알려 드립니다.</div></li>
+                            <li class="tl"><div class="tl-head"><span class="ch"><svg class="ic"><use href="#i-mail"/></svg>메일</span>2026.11.10 15:02</div><div class="tl-body">신청이 접수되었습니다. 접수번호 TA-20261110-003</div></li>
                         </ul>
                         <div class="question-box">
                             <input type="text" class="ta-input" placeholder="이 신청에 대해 궁금한 점을 남겨 주세요" aria-label="질문">
@@ -647,7 +698,12 @@
                     <li>그래도 취소를 요청하시면 담당자가 매체와 확인한 뒤 결과를 안내해 드립니다.</li>
                 </ul>
                 <div class="penalty">오늘 취소하면 예상 위약금: <strong>0%</strong> (발송일 11/27(금), D-10)
-                    <small>SKT 기준 — 발송일 3일 전(D-3)까지 취소할 수 있습니다. 그 이후에는 취소가 어렵습니다.</small>
+                    <small>SKT 기준 - 발송일 3일 전(D-3)까지 취소할 수 있습니다. 그 이후에는 취소가 어렵습니다.</small>
+                </div>
+                <div class="cut-bar" id="cancelCutBar" aria-label="SKT 취소 기한: 오늘 D-10, D-3까지 취소 요청 가능, 그 뒤 발송일까지 취소 어려움">
+                    <div class="cut-track"><span class="ok"></span><span class="ng"></span></div>
+                    <div class="cut-labels"><span>오늘 D-10</span><span class="mid">D-3</span><span>발송일 11/27(금)</span></div>
+                    <div class="cut-legend"><span><i></i>D-3까지 취소 요청 가능</span><span><i class="ng"></i>D-3 뒤 취소 어려움</span></div>
                 </div>
                 <p style="font-size:13px;">위약금을 뺀 금액은 결제 수단으로 환불(카드 취소 / 가상계좌·전용계좌는 계좌 환불)<span class="tag-tbd">결정</span>해 드립니다.</p>
                 <label for="cancelReason" style="font-size:13px;font-weight:700;">취소 사유 (필수)</label>
@@ -722,12 +778,19 @@
         });
         (function () {
             const cb = document.getElementById('usePoint'), body = document.getElementById('pointUseBody'), note = document.getElementById('pointUseNote'), amt = document.getElementById('pointAmount');
-            cb.addEventListener('change', function () { body.classList.toggle('off', !cb.checked); note.hidden = !cb.checked; });
-            amt.addEventListener('input', function () { const n = Number(amt.value.replace(/[^0-9]/g, '')) || 0; amt.value = n ? n.toLocaleString('ko-KR') : ''; });
+            const calcPoint = document.getElementById('payCalcPoint'), calcRemain = document.getElementById('payCalcRemain');
+            // 계산식: 결제 금액 - 포인트·마일리지 사용 = 남은 결제액 (목업은 결제 금액이 자리표시라 식으로 보여 줌)
+            function syncCalc() {
+                const v = cb.checked ? (amt.value || '0') : '0';
+                calcPoint.textContent = v + '원';
+                calcRemain.textContent = v === '0' ? '0,000,000원' : '결제 금액 - ' + v + '원';
+            }
+            cb.addEventListener('change', function () { body.classList.toggle('off', !cb.checked); note.hidden = !cb.checked; syncCalc(); });
+            amt.addEventListener('input', function () { const n = Number(amt.value.replace(/[^0-9]/g, '')) || 0; amt.value = n ? n.toLocaleString('ko-KR') : ''; syncCalc(); });
         })();
         function openPayModal() {
             const use = document.getElementById('usePoint').checked, amt = document.getElementById('pointAmount').value || '0';
-            document.getElementById('payModalSplit').textContent = use ? '포인트 사용 ' + amt + '원 / PG 결제 (결제 금액 − ' + amt + ')원' : 'PG 결제 0,000,000원 (포인트 사용 안 함)';
+            document.getElementById('payModalSplit').textContent = use ? '포인트 사용 ' + amt + '원 / PG 결제 (결제 금액 - ' + amt + ')원' : 'PG 결제 0,000,000원 (포인트 사용 안 함)';
             var m = payMethodLabel(); document.getElementById('payModalMethod').textContent = m === '가상계좌' ? '가상계좌 (발급 후 입금 확인되면 결제 완료)' : m === '전용계좌' ? '전용계좌 (입금 확인되면 결제 완료)' : '신용카드';
             openModal('payModal');
         }
@@ -747,23 +810,30 @@
         }
 
         // ===== 설계 보기용 상태 전환 =====
-        // step: 스텝퍼 현재 단계(0부터), -1 = 회색
+        // step: 6단계 스텝퍼(신청 · 견적 확인·결제 · 문구 확정 · 테스트 확인 · 발송 · 리포트)에서 지금 단계(0부터), 6 = 모두 완료, -1 = 멈춤(회색)
+        // tone: me = 고객 차례(주황) / wait = 톡벨·매체 차례(파랑) / alert = 반려(빨강) / done = 완료(초록)
         const STATE = {
-            RECEIVED:         { name: '접수',               cls: 'st-received',  step: 1, todo: '매체에 대상 인원 확인을 요청했어요', sub: '대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다.', cancel: 'pre' },
-            QUOTE_PREPARING:  { name: '견적 준비 중',        cls: 'st-quoteprep', step: 1, todo: '대상 인원과 견적을 확인하고 있어요', sub: '견적은 담당자가 확인·승인한 뒤에 보여 드립니다.', cancel: 'pre' },
-            QUOTE_READY:      { name: '견적 확인·결제 대기', cls: 'st-quote',     step: 2, todo: '견적을 확인하고 결제해 주세요 (카드·가상계좌·전용계좌)', sub: '결제 기한(견적에 적힌 날짜)까지 결제해 주세요. 보유 포인트도 쓸 수 있어요.', cancel: 'pre', hot: '#paySection' },
-            COPY_CONFIRM:     { name: '문구 확인 필요',      cls: 'st-copy',      step: 3, todo: '매체 가이드에 맞춰 고친 문구를 확인해 주세요', sub: '발송 7일 전까지 확정해 주세요. 확정한 뒤에는 오타만 고칠 수 있고, 확정하기 전에는 발송하지 않습니다.', cancel: 'post', hot: '#copyConfirmSection' },
-            SEND_READY:       { name: '발송 준비',           cls: 'st-ready',     step: 4, todo: '테스트 발송본(캡처·원문)을 확인해 주세요', sub: '확정한 문구가 그대로 나갔는지 보는 최종 확인이에요. 테스트 발송본은 늦어도 발송 1~2일 전까지 옵니다. 이상이 없으면 [이상 없음, 발송 진행]을 눌러 주세요.', cancel: 'post', hot: '#testCheckSection' },
-            SENT:             { name: '발송 완료',           cls: 'st-sent',      step: 6, todo: '발송을 마쳤어요', sub: '리포트는 발송 후 영업일 4일 안에 드립니다.' },
-            REPORTED:         { name: '리포트 도착',         cls: 'st-reported',  step: 7, todo: '결과 리포트가 도착했어요', sub: '아래에서 발송·성공·클릭 수를 확인하세요.', hot: '#reportSection' },
-            REJECTED:         { name: '반려',                cls: 'st-rejected',  step: -1, todo: '진행할 수 없는 신청이에요', sub: '담당자 안내를 확인하고 다시 신청할 수 있어요.', hot: '#rejectSection' },
-            CANCEL_REQUESTED: { name: '취소 요청',           cls: 'st-cancelreq', step: -1, todo: '취소 요청을 확인하고 있어요', sub: '취소가 확정되기 전까지는 발송이 진행될 수 있습니다.' },
-            CANCELED:         { name: '취소',                cls: 'st-canceled',  step: -1, todo: '취소된 신청입니다', sub: '' }
+            RECEIVED:         { name: '접수',               cls: 'st-received',  step: 1, tone: 'wait',  icon: 'hourglass', todo: '매체에 대상 인원 확인을 요청했어요', sub: '대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다.', cancel: 'pre' },
+            QUOTE_PREPARING:  { name: '견적 준비 중',        cls: 'st-quoteprep', step: 1, tone: 'wait',  icon: 'users', todo: '대상 인원과 견적을 확인하고 있어요', sub: '견적은 담당자가 확인·승인한 뒤에 보여 드립니다.', cancel: 'pre' },
+            QUOTE_READY:      { name: '견적 확인·결제 대기', cls: 'st-quote',     step: 1, tone: 'me',    icon: 'card', due: '결제 기한 ○월 ○일<span class="tag-tbd">정할 것</span>', todo: '견적을 확인하고 결제해 주세요 (카드·가상계좌·전용계좌)', sub: '결제 기한(견적에 적힌 날짜)까지 결제해 주세요. 보유 포인트도 쓸 수 있어요.', cancel: 'pre', hot: '#paySection' },
+            COPY_CONFIRM:     { name: '문구 확인 필요',      cls: 'st-copy',      step: 2, tone: 'me',    icon: 'pen', due: 'D-7 · 11/20(금)까지', todo: '매체 가이드에 맞춰 고친 문구를 확인해 주세요', sub: '발송 7일 전까지 확정해 주세요. 확정한 뒤에는 오타만 고칠 수 있고, 확정하기 전에는 발송하지 않습니다.', cancel: 'post', hot: '#copyConfirmSection' },
+            SEND_READY:       { name: '발송 준비',           cls: 'st-ready',     step: 3, tone: 'me',    icon: 'eye', due: '발송 1~2일 전 도착', todo: '테스트 발송본(캡처·원문)을 확인해 주세요', sub: '확정한 문구가 그대로 나갔는지 보는 최종 확인이에요. 테스트 발송본은 늦어도 발송 1~2일 전까지 옵니다. 이상이 없으면 [이상 없음, 발송 진행]을 눌러 주세요.', cancel: 'post', hot: '#testCheckSection' },
+            SENT:             { name: '발송 완료',           cls: 'st-sent',      step: 5, tone: 'wait',  icon: 'send', due: '발송 후 영업일 4일 안', todo: '발송을 마쳤어요', sub: '리포트는 발송 후 영업일 4일 안에 드립니다.' },
+            REPORTED:         { name: '리포트 도착',         cls: 'st-reported',  step: 6, tone: 'done',  icon: 'chart', todo: '결과 리포트가 도착했어요', sub: '아래에서 발송·성공·클릭 수를 확인하세요.', hot: '#reportSection' },
+            REJECTED:         { name: '반려',                cls: 'st-rejected',  step: -1, tone: 'alert', icon: 'alert', todo: '진행할 수 없는 신청이에요', sub: '담당자 안내를 확인하고 다시 신청할 수 있어요.', hot: '#rejectSection' },
+            CANCEL_REQUESTED: { name: '취소 요청',           cls: 'st-cancelreq', step: -1, tone: 'wait',  icon: 'hourglass', todo: '취소 요청을 확인하고 있어요', sub: '취소가 확정되기 전까지는 발송이 진행될 수 있습니다.' },
+            CANCELED:         { name: '취소',                cls: 'st-canceled',  step: -1, tone: 'wait',  icon: 'x', todo: '취소된 신청입니다', sub: '' }
+        };
+        const TONE = {
+            me:    { card: 'me',    box: 'orange', label: '지금 할 일' },
+            wait:  { card: '',      box: 'blue',   label: '진행 상황' },
+            alert: { card: 'alert', box: 'red',    label: '확인해 주세요' },
+            done:  { card: 'done',  box: '',       label: '완료' }
         };
 
         function applyState(code) {
             const view = code === 'ALL' ? 'QUOTE_READY' : code;
-            const s = STATE[view];
+            const s = STATE[view], tone = TONE[s.tone];
             document.querySelectorAll('[data-show]').forEach(function(sec) {
                 const list = sec.dataset.show.split(' ');
                 sec.style.display = (code === 'ALL' || list.indexOf('ALL') > -1 || list.indexOf(code) > -1) ? '' : 'none';
@@ -771,25 +841,42 @@
             const badge = document.getElementById('statusBadge');
             badge.className = 'st ' + s.cls;
             badge.textContent = s.name;
+            // 지금 할 일 카드
+            const card = document.getElementById('nextAction');
+            card.className = 'now-card ' + tone.card;
+            card.style.display = view === 'CANCELED' && code !== 'ALL' ? 'none' : '';
+            const icon = document.getElementById('nextActionIcon');
+            icon.className = 'ic-box lg ' + tone.box;
+            icon.innerHTML = '<svg class="ic"><use href="#i-' + s.icon + '"/></svg>';
+            document.getElementById('nextActionLabel').textContent = tone.label;
             document.getElementById('nextActionText').textContent = s.todo;
             document.getElementById('nextActionSub').textContent = s.sub;
-            document.getElementById('nextAction').style.display = view === 'CANCELED' && code !== 'ALL' ? 'none' : '';
+            const due = document.getElementById('nextActionDue');
+            due.innerHTML = s.due ? '<svg class="ic"><use href="#i-calendar"/></svg>' + s.due : '';
+            due.className = 'ta-dday' + (s.tone === 'me' ? '' : ' blue');
             const link = document.getElementById('nextActionLink');
             link.style.display = s.hot ? '' : 'none';
             if (s.hot) link.setAttribute('href', s.hot);
             document.getElementById('cancelBtn').style.display = (code === 'ALL' || s.cancel === 'pre') ? '' : 'none';
             document.getElementById('cancelReqBtn').style.display = (code === 'ALL' || s.cancel === 'post') ? '' : 'none';
-            document.querySelectorAll('#stepper .stp').forEach(function(el, i) {
+            // 스텝퍼
+            const stepper = document.getElementById('stepper');
+            stepper.classList.toggle('me', s.tone === 'me');
+            stepper.classList.toggle('off', s.step < 0);
+            stepper.querySelectorAll('.stp').forEach(function(el, i) {
                 el.classList.remove('done', 'cur');
                 if (s.step < 0) return;
-                if (i < s.step) el.classList.add('done');
+                if (i < s.step || (view === 'SENT' && i === 4)) el.classList.add('done');
                 else if (i === s.step) el.classList.add('cur');
             });
             document.getElementById('testActions').style.display = (code === 'ALL' || code === 'SEND_READY') ? '' : 'none';
             document.getElementById('testAgree').closest('label').style.display = (code === 'ALL' || code === 'SEND_READY') ? '' : 'none';
         }
-        document.getElementById('stateSelect').addEventListener('change', function() { applyState(this.value); });
-        applyState('ALL');
+        const stateSelect = document.getElementById('stateSelect');
+        stateSelect.addEventListener('change', function() { applyState(this.value); });
+        // 설계 보기용: ?state=COPY_CONFIRM 처럼 주소로 상태를 바로 열 수 있음
+        const qsState = new URLSearchParams(location.search).get('state');
+        if (qsState && STATE[qsState]) { stateSelect.value = qsState; applyState(qsState); } else { applyState('ALL'); }
 
         document.addEventListener('DOMContentLoaded', function() {
             if (typeof initDropdownMenus === 'function') initDropdownMenus();
@@ -825,41 +912,47 @@
                     '• 고객 차례(견적 확인·결제 대기, 문구 확인 필요, 발송 준비의 테스트 확인)는 섹션을 주황 테두리로 강조하고 "다음 할 일"에서 바로 이동',
                     '• 작성 중(DRAFT)은 상세가 없고 신청 화면(target-ad-apply.html)에서 이어서 작성',
                     '• 셀렉트: appearance none, 화살표 오른쪽 12px 안쪽, padding-right 36px',
+                    '• 설계 보기용 주소: ?state=COPY_CONFIRM 처럼 상태 코드를 붙이면 그 상태로 바로 열림 (실제 화면에는 없음)',
+                    '【디자인 (12/07)】 텍스트를 줄이고 아이콘 · 스텝퍼 · 계산식 · 막대로 바꿈. 서비스 소개(target-ad.html)와 같은 아이콘 · 색(초록 = 톡벨·완료, 주황 = 고객 차례, 파랑 = 진행 중) - 근거: 11/24 주간회의: 고객 안내·시각적 가이드 보강',
                     '【모바일】 375px 폭에서 가로 스크롤 없이 쌓이게만 맞춤. 모바일 전용 UI는 범위 미정(11/24 회의)'
                 ]
             },
             {
                 selector: '#detailHeader',
-                title: '2. 신청 요약 · 다음 할 일 · 취소 버튼',
+                title: '2. 신청 요약 · 지금 할 일 카드 · 취소 버튼',
                 position: { top: '-12px', left: '-12px' },
-                description: '헤더 카드 (Header Card)',
-                function: '접수번호, 현장명, 상태 배지, 매체·건수, 지금 고객이 할 일',
+                description: '헤더 카드 + 지금 할 일 카드 (아이콘 + 한 줄 + 기한 배지 + 버튼)',
+                function: '접수번호, 현장명, 상태 배지, 매체·건수·발송 희망일·접수 시각 칩, 지금 고객이 할 일',
                 behavior: [
                     '【데이터】 GET /target-ad/requests/:no → 신청 내용, 견적(승인된 것만), 수정 문구, 리포트, 타임라인, status, status_due_at. 본인 신청이 아니면 403',
-                    '【신청 취소】 결제 전(접수·견적 준비 중·견적 확인·결제 대기)에만 → 13번 확인 창 (고지 문구 파일 4장)',
-                    '【취소 요청】 결제 후(문구 확인 필요·발송 준비)에만 → 14번 확인 창 (고지 문구 파일 3장). 발송 완료 뒤에는 없음',
-                    '【다음 할 일】 상태·기한으로 문구를 만들고 [확인하러 가기]는 해당 섹션으로 스크롤',
-                    '• 접수(RECEIVED): "매체에 대상 인원 확인을 요청했어요" / "대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다." — 접수되면 사람 확인 없이 Slack으로 CJ에 모수 확인 요청이 자동(배치) 전달되므로 실제 동작대로 씀. 사람 확인은 견적 단계에서'
+                    '【신청 취소】 결제 전(접수·견적 준비 중·견적 확인·결제 대기)에만 → 14번 확인 창 (고지 문구 파일 4장)',
+                    '【취소 요청】 결제 후(문구 확인 필요·발송 준비)에만 → 15번 확인 창 (고지 문구 파일 3장). 발송 완료 뒤에는 없음',
+                    '【지금 할 일 카드】 상태마다 아이콘 · 제목 한 줄 · 보충 한 줄 · 기한 배지 · [확인하러 가기](해당 섹션으로 스크롤). 머리 글자: 고객 차례 "지금 할 일"(주황) / 톡벨·매체 차례 "진행 상황"(파랑) / 반려 "확인해 주세요"(빨강) / 리포트 도착 "완료"(초록)',
+                    '• 기한 배지: 견적 확인·결제 대기 = "결제 기한 ○월 ○일" 〔정할 것: 고객 결제 마감〕 / 문구 확인 필요 = "D-7 · 확정 발송일 - 7일" / 발송 준비 = "발송 1~2일 전 도착" / 발송 완료 = "발송 후 영업일 4일 안". 없으면 숨김',
+                    '• 접수(RECEIVED): "매체에 대상 인원 확인을 요청했어요" / "대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다." - 접수되면 사람 확인 없이 Slack으로 CJ에 모수 확인 요청이 자동(배치) 전달되므로 실제 동작대로 씀. 사람 확인은 견적 단계에서'
                 ]
             },
             {
                 selector: '#stepperSection',
-                title: '3. 진행 단계 (스텝퍼)',
+                title: '3. 진행 단계 (6단계 스텝퍼)',
                 position: { top: '-12px', left: '-12px' },
-                description: '스텝퍼 (Stepper)',
-                function: '신청 → 모수·견적 → 결제 → 문구 확인 → 테스트 확인 → 발송 → 리포트',
+                description: '아이콘 스텝퍼 (Stepper)',
+                function: '신청 → 견적 확인·결제 → 문구 확정 → 테스트 확인 → 발송 → 리포트 (단계마다 아이콘 + 날짜·기한 한 줄)',
                 behavior: [
-                    '【매핑】 RECEIVED·QUOTE_PREPARING=2단계 진행, QUOTE_READY=3, COPY_CONFIRM=4, SEND_READY=5, SENT=7 진행, REPORTED=7 완료',
-                    '• 문구 확인은 CJ 수정 문구가 없으면 건너뛴 것으로 표시',
-                    '【반려·취소】 스텝퍼를 회색으로 두고 해당 안내 섹션 표시',
-                    '• 서비스 소개(target-ad.html) 진행 절차와 같은 단계 이름'
+                    '【단계 이름】 서비스 소개(target-ad.html) 이용 안내 6단계와 같은 이름 · 아이콘 (예전 7단계의 "모수·견적"과 "결제"를 "견적 확인·결제" 하나로 합침)',
+                    '【매핑】 RECEIVED·QUOTE_PREPARING·QUOTE_READY=2단계 진행, COPY_CONFIRM=3, SEND_READY=4, SENT=5 완료·6 진행(리포트 기다림), REPORTED=6 모두 완료',
+                    '【색】 지난 단계 초록 채움, 지금 단계는 고객 차례면 주황 · 톡벨·매체 차례면 파랑 테두리 + "지금" 꼬리표',
+                    '• 단계 아래 한 줄: 접수일 · 견적 안내일 · "발송 7일 전까지" · "발송 1~2일 전 도착" · 발송(희망)일 · "발송 후 영업일 4일 안"',
+                    '• 문구 확정은 CJ 수정 문구가 없으면 건너뛴 것으로 표시',
+                    '【반려·취소】 스텝퍼를 회색으로 두고 "진행 단계를 멈췄어요" 한 줄 + 해당 안내 섹션 표시',
+                    '【모바일】 3칸씩 두 줄'
                 ]
             },
             {
                 selector: '#rejectSection',
                 title: '4. 반려 안내 · 다시 신청',
                 position: { top: '-12px', left: '-12px' },
-                description: '안내 박스 + 버튼',
+                description: '안내 카드(아이콘) + 버튼',
                 function: '반려 사유(담당자가 적은 문장)와 다시 신청',
                 behavior: [
                     '【표시 조건】 REJECTED',
@@ -872,9 +965,10 @@
                 selector: '#cancelStatusSection',
                 title: '5. 취소 요청 · 취소 안내',
                 position: { top: '-12px', left: '-12px' },
-                description: '안내 박스 (Notice)',
+                description: '3단계 흐름(아이콘) + 펼쳐 보기',
                 function: '취소 요청 접수 상태와 취소 확정 결과',
                 behavior: [
+                    '【모양】 취소 요청(시각·사유) → 담당자 확인(영업일 기준 안내) → 취소 확정·환불(위약금을 뺀 금액, 결제 수단으로 〔결정〕) 세 칸 + 경고 한 줄 "취소가 확정되기 전까지는 발송이 진행될 수 있습니다." + [안내 전문 보기]에 예전 안내 문장 그대로',
                     '【CANCEL_REQUESTED】 요청 시각·사유, "취소가 확정되기 전까지는 발송이 진행될 수 있습니다"',
                     '【CANCELED】 확정 시각, 위약금. 환불은 결제 수단으로(카드 취소 / 가상계좌·전용계좌는 계좌 환불) 〔결정〕. 결제 전 취소면 "비용 없음"',
                     '• 기존 PG 부분 취소(카드)·가상계좌 환불 처리 재사용'
@@ -884,10 +978,12 @@
                 selector: '#summarySection',
                 title: '6. 신청 내용',
                 position: { top: '-12px', left: '-12px' },
-                description: '정의 목록 (Description List)',
+                description: '아이콘 정보 그리드 (카드)',
                 function: '신청 양식으로 받은 항목 그대로 (CJ 모수확인 요청 양식 항목 + 메시지)',
                 behavior: [
                     '• 매체, 현장·캠페인명, 연령+모자랄 때 넓힐 범위, 지역+넓힐 지역 순서, (둘 다면) 먼저 넓힐 것, 발송 희망일 1~3순위, 희망 발송 시각 1·2순위, 발송 건수, 메시지(제목·문구·이미지·링크), 동의 시각',
+                    '【모양】 항목마다 아이콘 카드. 매체 = 칩(분류·단가·최소 건수), 연령 = 범위 막대(진한 초록 = 신청 범위, 점선 = 모자라면 넓혀도 되는 범위), 지역 = 칩 + "넓히지 않음", 희망일·시각 = 순위 번호 칩, 메시지 = 말풍선 + 이미지·링크 칩, 동의 = 한 줄',
+                    '• 연령 막대 눈금은 20~60세 기준 위치로만 그림 (숫자 라벨은 신청 값만)',
                     '• 넓히기 표기(CJ 11/23 회신 반영): "30~49세 · 모자라면 25~54세까지 넓혀도 됨" / "경기 화성시, 경기 오산시 · 넓히지 않음" / 넓혀도 되면 "· 모자라면 경기 안성시 → 경기 화성시 순서로" / 둘 다면 "먼저 넓힐 것: 지역"',
                     '• 희망 발송 시각은 "1순위 11:00 · 2순위 11:30" 형식, 옆에 "원하는 시각이 마감되면 가까운 시각으로 예약하고 안내드립니다."',
                     '• CJ 회신(11/17): 30분 간격 우선순위로 전달, 마감 시 근처 시간대 부킹 후 안내',
@@ -899,8 +995,8 @@
                 selector: '#quotePending',
                 title: '7. 견적 대기 안내',
                 position: { top: '-12px', left: '-12px' },
-                description: '안내 박스 (Notice)',
-                function: '견적이 승인되기 전에는 금액을 보여 주지 않음',
+                description: '3단계 흐름(아이콘) + 안내 박스',
+                function: '견적이 승인되기 전에는 금액을 보여 주지 않음. 신청 접수(완료) → 대상 인원·견적 확인(지금) → 견적 안내(담당자 승인 뒤)',
                 behavior: [
                     '【표시 조건】 RECEIVED, QUOTE_PREPARING',
                     '• CJ 회신 금액은 관리자가 신청 금액·회신 금액을 대조해 승인하기 전까지 고객에게 노출하지 않음 (11/16 회의)'
@@ -910,15 +1006,17 @@
                 selector: '#quoteSection',
                 title: '8. 견적 (관리자 승인 후에만 노출)',
                 position: { top: '-12px', left: '-12px' },
-                description: '견적표 + 금액',
-                function: '가능 인원, 견적 건수, 확정 발송일·시각, 견적 금액(부가세 별도)·부가세·결제 금액',
+                description: '숫자 카드 + 최종 대상 조건 막대 + 계산식',
+                function: '신청 건수 · 가능 인원 · 견적 건수 · 확정 발송일·시각 숫자 카드, 최종 대상 조건, 발송 금액 + 부가세 10% = 결제 금액 계산식',
                 behavior: [
                     '【노출 조건】 관리자가 승인한 견적(quote.approved_at 있음)만. QUOTE_READY 부터 표시',
                     '【확정 발송일·시각】 CJ 부킹 결과 확정 시각(booked_at). 희망 시각 1·2순위가 마감돼 근처 시각으로 바뀌면 표 아래 안내 "CJ 부킹 결과 확정 시각 · 1순위 11:00이 마감되어 가까운 11:30으로 예약했어요." (희망 시각과 같으면 안내 숨김)',
                     '【금액】 발송 금액(부가세 별도) + 부가세 10% = 결제 금액 구조로 표기. 부가세 별도 = CJ 11/12 회신으로 확정, 결제 때 부가세를 더함 = 11/24 주간회의 결정. 판매 단가는 〔미정〕 → 목업은 0,000,000 자리표시',
                     '• 부킹 시각 안내 제목은 고객 화면이라 "예약 결과 확정 시각"으로 씀 (대행사 이름·부킹 같은 내부 말 빼기, 11/24 회의 고객 안내 보강)',
                     '• 수수료율은 고객 화면에 내보내지 않음',
-                    '【최종 대상 조건】 견적표 아래 박스: 연령 · 지역 · 가능 인원. 넓힌 항목은 원래 값 취소선 + 넓힌 값 + 초록 "넓힘", 그대로면 회색 "신청 그대로". 넓혔으면 "신청 조건으로는 ○명 · 최소 ○건에 못 미쳐 ○을 넓혔어요" 한 줄',
+                    '【최종 대상 조건】 숫자 카드 아래 박스(세 칸): 연령 · 지역 · 가능 인원. 넓힌 항목은 원래 값 취소선 + 넓힌 값 + 초록 "넓힘", 그대로면 회색 "신청 그대로". 넓혔으면 "신청 조건으로는 ○명 · 최소 ○건에 못 미쳐 ○을 넓혔어요" 한 줄',
+                    '• 연령 칸: 범위 막대(회색 = 신청, 초록 = 넓힌 뒤) / 지역 칸: 지역 칩 / 가능 인원 칸: 신청 조건 인원과 넓힌 뒤 인원 막대 + 매체 최소 건수 주황 점선. 숫자는 목업 예시',
+                    '【계산식】 [발송 금액(부가세 별도)] + [부가세 10%] = [결제 금액] 세 칸, 결제 금액 칸은 초록 채움',
                     '• 값 출처: 관리자 신청 상세 「견적 검수 · 승인」의 확대 적용 여부 · 최종 대상 조건(CJ 회신 확인 후 관리자가 확정)',
                     '• 근거: CJ 11/23 회신 "광고주 최종 모수 조건 및 일정 확인 후 부킹 진행합니다" · "보통 최소건수 5만건등에 미달일 경우 확장합니다". 건수·금액을 다시 알려 주는지는 CJ 직접 답이 없어, 넓힌 조건과 건수를 견적 단계에서 고객이 확인하는 흐름으로 설계',
                     '• 신청 때 적은 범위·순서 밖으로는 넓히지 않음'
@@ -928,9 +1026,10 @@
                 selector: '#paySection',
                 title: '9. 결제 (이니시스 PG, 견적 금액 고정)',
                 position: { top: '-12px', left: '-12px' },
-                description: '금액 + 결제 수단 + 버튼',
-                function: '지금 톡벨 결제수단 그대로 — 이니시스 PG에 견적 금액만 고정으로 결제 (11/16 회의)',
+                description: '3단계 (포인트 계산식 → 결제 수단 카드 → 확인 체크·결제)',
+                function: '지금 톡벨 결제수단 그대로 - 이니시스 PG에 견적 금액만 고정으로 결제 (11/16 회의)',
                 behavior: [
+                    '【모양】 ① 포인트·마일리지 먼저 쓰기: 체크 + 보유량 + 사용할 금액, 아래 계산식 [결제 금액(합계, 부가세 포함)] − [포인트·마일리지 사용] = [남은 결제액] (사용 금액을 넣으면 바로 바뀜) ② 결제 수단 카드 3개(아이콘 + 한 줄) ③ 결제 기한 · 최종 조건 확인 체크 · [결제하기][조건 변경 요청]. 취소 안내 두 줄은 [취소 안내] 펼쳐 보기로',
                     '【표시 조건】 QUOTE_READY',
                     '【금액】 발송 금액(부가세 별도) + 부가세 10% = 결제 금액(합계) 고정 표시. 고객이 금액을 바꿀 수 없음 (CJ 11/12 회신 부가세 별도, 11/24 주간회의 결제 구조)',
                     '【결제 수단】 신용카드 / 가상계좌 / 전용계좌 (기존 톡벨 결제와 같음). 가상계좌를 고르면 발급→입금 확인 안내',
@@ -938,7 +1037,7 @@
                     '【결제하기】 16번 확인 창 → 견적 금액으로 PG 결제 요청 생성(POST /target-ad/requests/:no/payments {method}, 금액은 서버가 승인된 견적에서 넣음) → 이니시스 결제창',
                     '• 카드: 결제 결과 콜백(승인) → 결제 완료',
                     '• 가상계좌: 기존 payment-virtual-account-issued.html 흐름(계좌 발급·문자 받기) → 입금 통지 webhook → 결제 완료',
-                    '• 전용계좌: 기존 전용계좌와 같음(사업자·선거회원 전용, 개인회원은 고객센터 안내 — payment-charge.html 규칙 그대로). 회원 전용계좌로 결제 금액 입금 → 입금 통지 → 결제 완료. 지금 톡벨은 전용계좌 입금을 포인트 충전으로 처리하므로, 이 신청 결제로 연결하는 방식(입금액 = 결제 금액 매칭, 다르면 관리자 확인)은 개발 확인 〔결정〕',
+                    '• 전용계좌: 기존 전용계좌와 같음(사업자·선거회원 전용, 개인회원은 고객센터 안내 - payment-charge.html 규칙 그대로). 회원 전용계좌로 결제 금액 입금 → 입금 통지 → 결제 완료. 지금 톡벨은 전용계좌 입금을 포인트 충전으로 처리하므로, 이 신청 결제로 연결하는 방식(입금액 = 결제 금액 매칭, 다르면 관리자 확인)은 개발 확인 〔결정〕',
                     '【결제 완료】 카드 승인 또는 가상계좌·전용계좌 입금 확인 → 상태 SEND_READY → 추가 검수 없이 Slack으로 CJ에 결제 승인 전달',
                     '【결제 기한】 "○월 ○일까지" 〔정할 것: 고객 결제 마감〕. 톡벨-CJ 정산이 후불(11/24 결정, 건별 비용 선입금 없음)이라 예전 "CJ 비용 입금 기한 발송 D-3보다 앞" 기준은 없앰. 고객이 발송 전에 미리 결제하는 구조는 그대로. 지나면 버튼 비활성 + 발송일 재협의, 발급된 가상계좌는 만료',
                     '• 상단 다음 할 일(QUOTE_READY)도 "결제 기한(견적에 적힌 날짜)까지 결제해 주세요. 보유 포인트도 쓸 수 있어요."',
@@ -954,15 +1053,16 @@
                 selector: '#copyConfirmSection',
                 title: '10. 수정 문구 확인',
                 position: { top: '-12px', left: '-12px' },
-                description: '나란히 비교 + 버튼',
+                description: '이전 → 수정 비교 카드 + 규칙 카드 + 버튼',
                 function: 'CJ가 매체 가이드에 맞춰 고친 문구를 원래 문구와 나란히 보여 주고 고객이 확정',
                 behavior: [
+                    '【모양】 원래 문구 카드 → 화살표 → 수정 문구 카드(주황). 아래 색 범례(빨간 줄 = 빠진 부분, 주황 바탕 = 바뀐 부분), 담당자 메모 카드, 규칙 카드 두 개(고칠 수 있는 것 / 마감 + "D-7 · 날짜" 배지). 모바일은 위아래로',
                     '【표시 조건】 COPY_CONFIRM (CJ 11/16 회신: 반려 대신 수정 문구 전달 → 광고주 컨펌 → 수정 없으면 그 문구로 매체 전달)',
                     '【데이터】 원래 문구(신청 body) / 수정 문구(CJ 회신, 담당자 확인 후 등록) / 담당자 메모(선택). 바뀐 부분은 줄 단위 비교로 표시',
                     '【이 문구로 확정】 {type: COPY_CONFIRM} → SEND_READY, Slack으로 CJ에 확정 전달',
                     '【다시 수정 요청】 {type: COPY_REVISE, text} → 담당자가 CJ와 다시 확인 (상태 유지). 예시 문구는 오타 수정으로',
-                    '【고칠 수 있는 것】 "오타만 고칠 수 있어요. 금액을 바꾸거나 문구를 더하는 수정은 대부분의 매체에서 할 수 없습니다." (11/23 결정: 테스트 확인 칸에서 이 칸으로 옮김) — CJ 11/23: "오타가 있을 경우에는 수정 가능하나, 금액 및 일부 워딩 추가 등의 수정은 특정 매체 제외하고 불가". 어느 매체가 예외인지는 답 없음 〔CJ 확인 필요〕',
-                    '【마감】 문구 확정(이 문구로 확정 / 다시 수정 요청)은 발송 7일 전까지 (확정 발송일 − 7일을 날짜로 표시, 예: 11/27 발송 → 11/20까지). 마감이 지나면 [다시 수정 요청] 아래에 "반영되지 않을 수 있어요" 안내 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
+                    '【고칠 수 있는 것】 "오타만 고칠 수 있어요. 금액을 바꾸거나 문구를 더하는 수정은 대부분의 매체에서 할 수 없습니다." (11/23 결정: 테스트 확인 칸에서 이 칸으로 옮김) - CJ 11/23: "오타가 있을 경우에는 수정 가능하나, 금액 및 일부 워딩 추가 등의 수정은 특정 매체 제외하고 불가". 어느 매체가 예외인지는 답 없음 〔CJ 확인 필요〕',
+                    '【마감】 문구 확정(이 문구로 확정 / 다시 수정 요청)은 발송 7일 전까지 (확정 발송일 − 7일을 날짜로 표시, 예: 11/27 발송 → 11/20까지). 마감이 지나면 [다시 수정 요청] 아래에 "반영되지 않을 수 있어요" 안내 - 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
                     '• 상단 상태 안내(COPY_CONFIRM)도 "발송 7일 전까지 확정해 주세요. 확정한 뒤에는 오타만 고칠 수 있고…"',
                     '• 아래 안내 줄: 확정한 문구로 테스트 발송본을 만들어 늦어도 발송 1~2일 전까지 보냄 (CJ 11/23 16:12 "테스트발송의 경우, 보통 D-1~2일전까지 발송됩니다")',
                     '• 관리자 확인함: 발송 7일 전까지 확정이 안 되면 「D-7 문구 확정」 알림',
@@ -973,17 +1073,18 @@
                 selector: '#testCheckSection',
                 title: '11. 테스트 발송 확인',
                 position: { top: '-12px', left: '-12px' },
-                description: '이미지 카드 + 동의 체크 + 버튼',
+                description: '휴대폰 틀 캡처 + 원문 + 확인 체크리스트 + 동의 체크 + 버튼',
                 function: 'CJ가 보내 준 테스트 발송본(문구 캡처 + 원문) 확인 후 발송 진행 또는 수정 요청',
                 behavior: [
+                    '【모양】 왼쪽 휴대폰 틀 안에 문구 캡처, 오른쪽 원문 + "캡처 · 원문에서 꼭 볼 것" 칩(확정한 문구 그대로인지 · 전화번호 · 링크 · 날짜 · 금액 - 아래 광고주 책임 안내에 나온 항목). 칩은 보기용이고 체크 기능은 없음. 아래 규칙 카드 두 개, 빨간 책임 안내, 동의 체크',
                     '【표시 조건】 SEND_READY (버튼), SENT·REPORTED (읽기 전용)',
                     '【근거】 CJ 11/23 회신: "저희측에서 확인해 문구 캡쳐본+원문 메일/메신저 등으로 전달드릴 예정" · "Slack으로 소통 가능" → 고객 휴대폰으로 테스트 문자가 오지 않고, 이 화면의 캡처·원문으로 확인 (11/16 회의에서 테스트 수신번호 칸을 뺀 것과 맞음)',
                     '【보이는 것】 관리자가 확인한 CJ 문구 캡처(여러 장이면 카드 여러 개) + CJ 원문(CJ가 보낸 글 그대로, 관리자가 확인함). 위 줄의 시각 = 관리자가 확인하고 확인을 요청한 시각',
                     '• 고객 화면 표기에는 대행사 이름을 쓰지 않음: "테스트 발송본(문구 캡처 · 원문)", "원문 (발송될 문구 그대로)" (11/24 회의 고객 안내 보강)',
-                    '【이 단계의 뜻】 확정한 문구가 그대로 나갔는지 보는 최종 확인. 오타만 수정 · 발송 7일 전 마감 안내는 11/23 결정으로 「10. 수정 문구 확인」으로 옮김 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
-                    '【언제 오나】 "테스트 발송본은 문구 확정 후, 늦어도 발송 1~2일 전까지 옵니다" — CJ 11/23 16:12: "테스트발송의 경우, 보통 D-1~2일전까지 발송됩니다!"',
+                    '【이 단계의 뜻】 확정한 문구가 그대로 나갔는지 보는 최종 확인. 오타만 수정 · 발송 7일 전 마감 안내는 11/23 결정으로 「10. 수정 문구 확인」으로 옮김 - 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
+                    '【언제 오나】 "테스트 발송본은 문구 확정 후, 늦어도 발송 1~2일 전까지 옵니다" - CJ 11/23 16:12: "테스트발송의 경우, 보통 D-1~2일전까지 발송됩니다!"',
                     '• 이 단계에는 따로 기한 알림을 두지 않음 (D-7 알림은 문구 확정으로 옮김)',
-                    '• 〔CJ 확인 필요〕 테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 고치면 다시 테스트하는지, 발송일이 바뀌거나 비용이 생기는지는 CJ 답이 없음 — 화면에서 정하지 않고, [수정 요청] 아래에 "고칠 수 있는지는 담당자가 매체와 확인해 알려 드립니다"만 안내',
+                    '• 〔CJ 확인 필요〕 테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 고치면 다시 테스트하는지, 발송일이 바뀌거나 비용이 생기는지는 CJ 답이 없음 - 화면에서 정하지 않고, [수정 요청] 아래에 "고칠 수 있는지는 담당자가 매체와 확인해 알려 드립니다"만 안내',
                     '• 관리자가 [고객에게 확인 요청]을 누르면 템플릿 TA_TEST_CONFIRM 메일·문자 + 이 화면에 표시',
                     '• 확인 체크를 해야 [이상 없음, 발송 진행] 활성 → 체크 시각 기록, Slack으로 CJ에 「테스트 확인 완료, 발송 진행」 자동 전달',
                     '【수정 요청】 {type: TEST_FIX, text} → 고객 의견을 Slack으로 CJ에 전달, 담당자 확인 (상태 유지). 예시 문구는 "확정한 문구와 다르게 나온 곳"으로'
@@ -991,11 +1092,12 @@
             },
             {
                 selector: '#reportSection',
-                title: '12. 결과 리포트 (정돈된 표)',
+                title: '12. 결과 리포트 (숫자 카드 · 막대 · 표)',
                 position: { top: '-12px', left: '-12px' },
-                description: '요약 수치 + 표 + 파일 받기',
+                description: '아이콘 숫자 카드 + 발송→성공→클릭 막대 + 표 + 파일 받기',
                 function: 'CJ 엑셀을 읽어 발송·성공·성공률·클릭·클릭률로 정리',
                 behavior: [
+                    '【모양】 숫자 카드 4개(발송 · 성공 · 클릭 · 클릭률, 아이콘), 발송 → 성공 → 클릭 가로 막대(발송 건수를 100%로 한 길이), 매체별 표. 목업 막대 길이는 "예시" 표시 - 실제 값으로 그림. 클릭 미제공 매체는 클릭 막대 대신 "미제공"',
                     '【표시 조건】 SENT (도착 전: "발송 후 영업일 4일 안에 드립니다"), REPORTED',
                     '【데이터】 CJ 결과 엑셀 파싱 값 result_sent / result_success / result_click (실제 엑셀로 시험 후 확정, 11/16 회의)',
                     '• 클릭 수 미제공 매체(신한·BC·하나·삼성·현대카드 등)는 "미제공" 꼬리표. 회색 줄은 그 표시 예시',
@@ -1008,8 +1110,8 @@
                 selector: '#timelineSection',
                 title: '13. 톡벨 안내 타임라인 · 질문',
                 position: { top: '-12px', left: '-12px' },
-                description: '타임라인 (Timeline)',
-                function: '이 신청으로 받은 안내와 내 답변, 질문 보내기',
+                description: '타임라인 (Timeline) + 채널 아이콘',
+                function: '이 신청으로 받은 안내와 내 답변, 질문 보내기 (문자 · 메일 · 마이페이지 채널을 아이콘 꼬리표로)',
                 behavior: [
                     '• 고객에게 나간 안내(문자·메일·마이페이지, 승인 완료)와 고객 답변만. CJ 원문·운영자 메모는 보이지 않음',
                     '【질문 보내기】 POST /target-ad/requests/:no/replies {type: QUESTION, text} → 담당자가 영업일 기준 답변'
@@ -1034,6 +1136,7 @@
                 function: '고지 문구 파일 3장 그대로',
                 behavior: [
                     '【본문】 원칙 안내 → 예상 위약금 {매체 기준 비율} (발송일 {날짜}, D-{n}) + 그 매체 취소 기준 한 줄 → 결제 수단으로 환불(카드 취소 / 가상계좌·전용계좌는 계좌 환불) 〔결정〕',
+                    '【기한 막대】 오늘(D-n) ~ 매체 취소 기한(SKT D-3) 초록 "취소 요청 가능", 그 뒤 ~ 발송일 빗금 빨강 "취소 어려움". 길이는 남은 날짜 비율 (D-10 기준 7:3)',
                     '• 예상 위약금은 매체 규칙(target_ad_media_rule.cancel_rule)과 오늘 날짜로 계산. 영업일 기준 매체(삼성카드·OK캐쉬백·CJ ONE·T-MAP·카카오페이)는 영업일로 셈',
                     '• SKT는 D-3 이후 위약금 비율이 가이드에 없어 "취소가 어렵습니다"로 표시 (CJ 확인 전)',
                     '【사유】 필수: 일정 변경 / 예산 변경 / 기타(직접 입력, 기타면 입력 필수). 고르기 전에는 [취소 요청하기] 비활성',

@@ -8,6 +8,7 @@
     <script src="js/header.js"></script>
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/tokbell-theme.css">
+    <link rel="stylesheet" href="css/mypage-target-ad-ui.css">
     <script>if(/[?&]capture\b/.test(location.search))document.documentElement.classList.add('capture');</script>
     <style>
         /* 마이페이지 LNB + 콘텐츠 (mypage.html 과 같은 모양) */
@@ -22,16 +23,6 @@
         .list-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .list-head h3 { font-size: 20px; font-weight: 700; }
         .list-head p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
-
-        /* 내가 할 일 */
-        .todo-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-        .todo-card { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; cursor: pointer; text-align: left; transition: all .15s; font-family: inherit; }
-        .todo-card:hover { border-color: #93c5fd; box-shadow: 0 2px 8px rgba(100,160,24,.08); }
-        .todo-card .t { font-size: 12.5px; color: var(--text-secondary); }
-        .todo-card .n { font-size: 22px; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
-        .todo-card .n small { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-left: 2px; }
-        .todo-card.hot { border-color: #fdba74; background: #fff7ed; }
-        .todo-card.hot .n { color: #ea580c; }
 
         /* 필터 */
         .filter-bar { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 14px; }
@@ -85,36 +76,21 @@
         .new-apply { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .new-apply-note { font-size: 12.5px; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 999px; padding: 4px 10px; }
 
-        .todo { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #ea580c; white-space: nowrap; }
-        .todo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #f97316; }
-        .todo.wait { color: var(--text-muted); font-weight: 500; }
-        .todo.wait::before { background: #cbd5e1; }
-        .todo.done { color: #047857; }
-        .todo.done::before { background: #10b981; }
-
         .pagination { margin-top: 18px; }
 
         /* 빈 상태 */
         .example-label { font-size: 12px; font-weight: 700; color: #64748b; margin: 36px 0 8px; display: flex; align-items: center; gap: 8px; }
         .example-label::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
         .empty-state { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 48px 24px; text-align: center; }
-        .empty-icon { width: 64px; height: 64px; border-radius: 50%; background: #f1f5f9; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
-        .empty-icon svg { width: 30px; height: 30px; }
         .empty-state h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
         .empty-state p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6; }
         .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-
-        /* 상태 안내 */
-        .legend { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; }
-        .legend-item { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
-        .legend-item .st { flex-shrink: 0; min-width: 92px; justify-content: center; }
 
         @media (max-width: 1100px) {
             .mypage-layout { grid-template-columns: 1fr; }
             .mypage-lnb { position: static; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
             .mypage-lnb-item { width: auto; border-left: none; border-bottom: 3px solid transparent; padding: 8px 12px; }
             .mypage-lnb-item.active { border-bottom-color: var(--primary-color); }
-            .legend { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 768px) {
             html, body, .app-container, .main-content, .header-content { min-width: 0 !important; }
@@ -125,7 +101,6 @@
             .page-header h2 { font-size: 22px; }
             .mypage-lnb { flex-wrap: nowrap; overflow-x: auto; }
             .mypage-lnb-item { white-space: nowrap; }
-            .todo-summary { grid-template-columns: repeat(2, 1fr); }
             .filter-bar { flex-direction: column; align-items: stretch; }
             .filter-field { flex-wrap: wrap; }
             .filter-field > label { width: 100%; }
@@ -139,17 +114,58 @@
             .req-table tr { padding: 14px 16px; border-bottom: 1px solid #eef2f7; position: relative; }
             .req-table td { border: none; padding: 2px 0; }
             .req-table td[data-label]::before { content: attr(data-label); display: inline-block; width: 72px; font-size: 12px; color: var(--text-muted); }
-            .req-table td.c-status { position: absolute; top: 14px; right: 16px; width: auto; }
+            .req-table td.c-status { padding: 6px 0 4px; }
             .req-table td.c-status::before { display: none; }
-            .req-table td.c-name { padding: 4px 0 6px; padding-right: 110px; }
+            .req-table td.c-name { padding: 0 0 6px; font-size: 15px; }
             .req-table td.c-name::before { display: none; }
-            .req-table td.c-todo { padding-top: 6px; }
+            .req-table td.c-todo { padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+            .req-table td.c-todo::before { display: none !important; }
+            .req-table td.c-todo .next-due { margin-top: 0; }
             .req-date small, .req-name small { display: inline; margin-left: 6px; }
-            .legend { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
+    <!-- 아이콘 (인라인 SVG, 외부 라이브러리 없음 - target-ad.html 과 같은 모양) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="13" width="3" height="5" rx=".5"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h12v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+        <symbol id="i-team" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+        <symbol id="i-click" viewBox="0 0 24 24"><path d="M9 3v3M3 9h3M5 5l2 2"/><path d="M10 10l10 4-4 2-2 4z"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.5 4 5.5"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 16V8h3a2 2 0 010 4h-3"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
+        <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+        <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    </svg>
     <div class="app-container">
         <script>document.write(createHeader());</script>
 
@@ -183,11 +199,28 @@
                     </div>
 
                     <!-- 내가 할 일 -->
-                    <div class="todo-summary" id="todoSummary">
-                        <button type="button" class="todo-card hot" onclick="filterByStatus('DRAFT')"><div class="t">작성 중 (이어서 작성)</div><div class="n">1<small>건</small></div></button>
-                        <button type="button" class="todo-card hot" onclick="filterByStatus('QUOTE_READY')"><div class="t">견적 확인·결제 필요</div><div class="n">1<small>건</small></div></button>
-                        <button type="button" class="todo-card hot" onclick="filterByStatus('COPY_CONFIRM')"><div class="t">수정 문구 확인 필요</div><div class="n">1<small>건</small></div></button>
-                        <button type="button" class="todo-card hot" onclick="filterByStatus('REJECTED')"><div class="t">반려 사유 확인</div><div class="n">1<small>건</small></div></button>
+                    <div class="mt-todo" id="todoSummary">
+                        <button type="button" class="mt-todo-card hot" onclick="filterByStatus('DRAFT')"><span class="ic-box orange"><svg class="ic"><use href="#i-file"/></svg></span><span class="mt-todo-txt"><span class="mt-todo-n">1<small>건</small></span><span class="mt-todo-t">작성 중 (이어서 작성)</span></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+                        <button type="button" class="mt-todo-card hot" onclick="filterByStatus('QUOTE_READY')"><span class="ic-box orange"><svg class="ic"><use href="#i-card"/></svg></span><span class="mt-todo-txt"><span class="mt-todo-n">1<small>건</small></span><span class="mt-todo-t">견적 확인·결제 필요</span></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+                        <button type="button" class="mt-todo-card hot" onclick="filterByStatus('COPY_CONFIRM')"><span class="ic-box orange"><svg class="ic"><use href="#i-pen"/></svg></span><span class="mt-todo-txt"><span class="mt-todo-n">1<small>건</small></span><span class="mt-todo-t">수정 문구 확인 필요</span></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+                        <button type="button" class="mt-todo-card alert" onclick="filterByStatus('REJECTED')"><span class="ic-box red"><svg class="ic"><use href="#i-alert"/></svg></span><span class="mt-todo-txt"><span class="mt-todo-n">1<small>건</small></span><span class="mt-todo-t">반려 사유 확인</span></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+                    </div>
+
+                    <!-- 단계별 현황 -->
+                    <div class="mt-pipe" id="stageOverview">
+                        <div class="mt-pipe-head">
+                            <h4><svg class="ic"><use href="#i-layers"/></svg>단계별 신청 현황</h4>
+                            <div class="mt-pipe-legend"><span><i style="background:#f59e0b"></i>내가 할 일 있음</span><span><i style="background:var(--ta-blue)"></i>톡벨·매체가 진행 중</span></div>
+                        </div>
+                        <ol class="mt-pipe-list" id="stageList">
+                            <li class="mt-pipe-item" data-stage="1"><span class="ic-box sm"><svg class="ic"><use href="#i-file"/></svg></span><span class="mt-pipe-name">신청</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item" data-stage="2"><span class="ic-box sm"><svg class="ic"><use href="#i-card"/></svg></span><span class="mt-pipe-name">견적 확인 · 결제</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item" data-stage="3"><span class="ic-box sm"><svg class="ic"><use href="#i-pen"/></svg></span><span class="mt-pipe-name">문구 확정</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item" data-stage="4"><span class="ic-box sm"><svg class="ic"><use href="#i-eye"/></svg></span><span class="mt-pipe-name">테스트 확인</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item" data-stage="5"><span class="ic-box sm"><svg class="ic"><use href="#i-send"/></svg></span><span class="mt-pipe-name">발송</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item" data-stage="6"><span class="ic-box sm"><svg class="ic"><use href="#i-chart"/></svg></span><span class="mt-pipe-name">리포트</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                            <li class="mt-pipe-item other" data-stage="0"><span class="ic-box sm gray"><svg class="ic"><use href="#i-ban"/></svg></span><span class="mt-pipe-name">반려 · 취소</span><span class="mt-pipe-n">0<small>건</small></span><span class="mt-pipe-me"></span></li>
+                        </ol>
                     </div>
 
                     <!-- 필터 -->
@@ -239,100 +272,100 @@
                                 <tr>
                                     <th style="width:150px;">접수번호</th>
                                     <th>현장·캠페인명</th>
-                                    <th style="width:150px;">매체</th>
+                                    <th style="width:120px;">매체</th>
                                     <th style="width:110px;">발송 희망일</th>
-                                    <th style="width:140px;">상태</th>
-                                    <th style="width:150px;">다음 할 일</th>
+                                    <th style="width:160px;">진행 상태</th>
+                                    <th style="width:170px;">다음 할 일</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr data-status="DRAFT" onclick="location.href='target-ad-apply.html'">
-                                    <td class="req-no" data-label="접수번호">—</td>
+                                    <td class="req-no" data-label="접수번호">-</td>
                                     <td class="req-name c-name">고덕 한빛 리버뷰<small>임시저장 11/16</small></td>
                                     <td data-label="매체">SKT</td>
                                     <td class="req-date" data-label="희망일">11/27(금)<small>외 1개 날짜</small></td>
-                                    <td class="c-status"><span class="st st-draft">작성 중</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo">이어서 작성</span></td>
+                                    <td class="c-status"><span class="st st-draft">작성 중</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip"><svg class="ic"><use href="#i-pen"/></svg>이어서 작성</span></td>
                                 </tr>
                                 <tr data-status="RECEIVED" onclick="goDetail('TA-20261116-002')">
                                     <td class="req-no" data-label="접수번호">TA-20261116-002</td>
                                     <td class="req-name c-name">평택 한빛 더퍼스트<small>접수 11/16</small></td>
                                     <td data-label="매체">직방/호갱노노</td>
                                     <td class="req-date" data-label="희망일">12/03(목)<small>외 2개 날짜</small></td>
-                                    <td class="c-status"><span class="st st-received">접수</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo wait">담당자 확인 대기</span></td>
+                                    <td class="c-status"><span class="st st-received">접수</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip wait"><svg class="ic"><use href="#i-hourglass"/></svg>담당자 확인 대기</span></td>
                                 </tr>
                                 <tr data-status="QUOTE_PREPARING" onclick="goDetail('TA-20261113-001')">
                                     <td class="req-no" data-label="접수번호">TA-20261113-001</td>
                                     <td class="req-name c-name">오산 세교 한빛뷰<small>접수 11/13</small></td>
                                     <td data-label="매체">KT</td>
                                     <td class="req-date" data-label="희망일">12/01(화)<small>외 1개 날짜</small></td>
-                                    <td class="c-status"><span class="st st-quoteprep">견적 준비 중</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo wait">모수·견적 확인 중</span></td>
+                                    <td class="c-status"><span class="st st-quoteprep">견적 준비 중</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip wait"><svg class="ic"><use href="#i-hourglass"/></svg>모수·견적 확인 중</span></td>
                                 </tr>
                                 <tr data-status="QUOTE_READY" onclick="goDetail('TA-20261110-003')">
                                     <td class="req-no" data-label="접수번호">TA-20261110-003</td>
                                     <td class="req-name c-name">동탄 한빛 오피스텔<small>접수 11/10</small></td>
                                     <td data-label="매체">SKT</td>
                                     <td class="req-date" data-label="희망일">11/27(금)<small>외 2개 날짜</small></td>
-                                    <td class="c-status"><span class="st st-quote">견적 확인·결제 대기</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo">견적 확인 후 결제</span></td>
+                                    <td class="c-status"><span class="st st-quote">견적 확인·결제 대기</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip"><svg class="ic"><use href="#i-card"/></svg>견적 확인 후 결제</span><span class="next-due"><svg class="ic"><use href="#i-calendar"/></svg>결제 기한은 견적에 표시</span></td>
                                 </tr>
                                 <tr data-status="COPY_CONFIRM" onclick="goDetail('TA-20261106-002')">
                                     <td class="req-no" data-label="접수번호">TA-20261106-002</td>
                                     <td class="req-name c-name">봉담 한빛 민간임대<small>접수 11/06</small></td>
                                     <td data-label="매체">BC카드</td>
                                     <td class="req-date" data-label="희망일">11/24(화)<small>확정</small></td>
-                                    <td class="c-status"><span class="st st-copy">문구 확인 필요</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo">수정 문구 확인</span></td>
+                                    <td class="c-status"><span class="st st-copy">문구 확인 필요</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip"><svg class="ic"><use href="#i-pen"/></svg>수정 문구 확인</span><span class="next-due"><svg class="ic"><use href="#i-calendar"/></svg>D-7 · 11/17(화)까지 확정</span></td>
                                 </tr>
                                 <tr data-status="SEND_READY" onclick="goDetail('TA-20261104-001')">
                                     <td class="req-no" data-label="접수번호">TA-20261104-001</td>
                                     <td class="req-name c-name">안성 공도 한빛<small>접수 11/04</small></td>
                                     <td data-label="매체">삼성카드</td>
                                     <td class="req-date" data-label="희망일">11/20(금)<small>확정</small></td>
-                                    <td class="c-status"><span class="st st-ready">발송 준비</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo">테스트 발송 확인</span></td>
+                                    <td class="c-status"><span class="st st-ready">발송 준비</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip"><svg class="ic"><use href="#i-eye"/></svg>테스트 발송 확인</span><span class="next-due"><svg class="ic"><use href="#i-calendar"/></svg>발송 1~2일 전 도착</span></td>
                                 </tr>
                                 <tr data-status="SENT" onclick="goDetail('TA-20261103-004')">
                                     <td class="req-no" data-label="접수번호">TA-20261103-004</td>
                                     <td class="req-name c-name">한빛 가구 전시장 오픈<small>접수 11/03</small></td>
                                     <td data-label="매체">CJ ONE</td>
                                     <td class="req-date" data-label="희망일">11/16(월)<small>발송</small></td>
-                                    <td class="c-status"><span class="st st-sent">발송 완료</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo wait">리포트 대기 (영업일 4일 내)</span></td>
+                                    <td class="c-status"><span class="st st-sent">발송 완료</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip wait"><svg class="ic"><use href="#i-hourglass"/></svg>리포트 대기</span><span class="next-due gray"><svg class="ic"><use href="#i-clock"/></svg>영업일 4일 내</span></td>
                                 </tr>
                                 <tr data-status="REPORTED" onclick="goDetail('TA-20261020-001')">
                                     <td class="req-no" data-label="접수번호">TA-20261020-001</td>
                                     <td class="req-name c-name">천안 한빛 센트럴<small>접수 10/20</small></td>
                                     <td data-label="매체">SKT</td>
                                     <td class="req-date" data-label="희망일">10/30(금)<small>발송</small></td>
-                                    <td class="c-status"><span class="st st-reported">리포트 도착</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo done">리포트 보기</span></td>
+                                    <td class="c-status"><span class="st st-reported">리포트 도착</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip done"><svg class="ic"><use href="#i-chart"/></svg>리포트 보기</span></td>
                                 </tr>
                                 <tr data-status="REJECTED" onclick="goDetail('TA-20261028-002')">
                                     <td class="req-no" data-label="접수번호">TA-20261028-002</td>
                                     <td class="req-name c-name">한빛 지역주택조합 2차<small>접수 10/28</small></td>
                                     <td data-label="매체">신한카드</td>
                                     <td class="req-date" data-label="희망일">11/12(목)</td>
-                                    <td class="c-status"><span class="st st-rejected">반려</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo">반려 사유 확인</span></td>
+                                    <td class="c-status"><span class="st st-rejected">반려</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip alert"><svg class="ic"><use href="#i-alert"/></svg>반려 사유 확인</span></td>
                                 </tr>
                                 <tr data-status="CANCEL_REQUESTED" onclick="goDetail('TA-20261022-003')">
                                     <td class="req-no" data-label="접수번호">TA-20261022-003</td>
                                     <td class="req-name c-name">평택 고덕 한빛 상가<small>접수 10/22</small></td>
                                     <td data-label="매체">KT</td>
                                     <td class="req-date" data-label="희망일">11/19(목)<small>확정</small></td>
-                                    <td class="c-status"><span class="st st-cancelreq">취소 요청</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo wait">담당자 확인 중</span></td>
+                                    <td class="c-status"><span class="st st-cancelreq">취소 요청</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="next-chip wait"><svg class="ic"><use href="#i-hourglass"/></svg>담당자 확인 중</span></td>
                                 </tr>
                                 <tr data-status="CANCELED" onclick="goDetail('TA-20261015-003')">
                                     <td class="req-no" data-label="접수번호">TA-20261015-003</td>
                                     <td class="req-name c-name">한빛 중고차 연말 할인<small>접수 10/15</small></td>
                                     <td data-label="매체">LG U+</td>
-                                    <td class="req-date" data-label="희망일">—</td>
-                                    <td class="c-status"><span class="st st-canceled">취소</span></td>
-                                    <td class="c-todo" data-label="다음 할 일"><span class="todo wait">—</span></td>
+                                    <td class="req-date" data-label="희망일">-</td>
+                                    <td class="c-status"><span class="st st-canceled">취소</span><span class="mini-steps"></span></td>
+                                    <td class="c-todo" data-label="다음 할 일"><span class="muted" style="color:var(--text-muted);">-</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -346,9 +379,28 @@
                     <!-- 빈 상태 -->
                     <div class="example-label">목록이 없을 때 (예시)</div>
                     <div class="empty-state" id="emptyState">
-                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                        <svg class="empty-illust" viewBox="0 0 150 110" aria-hidden="true">
+                            <ellipse cx="75" cy="100" rx="52" ry="6" fill="#eef2f7"/>
+                            <rect x="47" y="10" width="56" height="88" rx="10" fill="#0f172a"/>
+                            <rect x="51" y="16" width="48" height="76" rx="7" fill="#f1f5f9"/>
+                            <rect x="56" y="26" width="34" height="14" rx="5" fill="#fff" stroke="#e2e8f0"/>
+                            <rect x="60" y="31" width="20" height="2.5" rx="1.25" fill="#cbd5e1"/>
+                            <rect x="60" y="46" width="34" height="18" rx="5" fill="#fff" stroke="#e2e8f0"/>
+                            <rect x="64" y="51" width="24" height="2.5" rx="1.25" fill="#cbd5e1"/>
+                            <rect x="64" y="56" width="16" height="2.5" rx="1.25" fill="#cbd5e1"/>
+                            <circle cx="112" cy="30" r="15" fill="#f1f9ec" stroke="#c5e6b4"/>
+                            <path d="M105 30h11M112 24l6 6-6 6" fill="none" stroke="#64a018" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="34" cy="62" r="12" fill="#eaf7fd" stroke="#b7e1f5"/>
+                            <path d="M29 64v-4M34 64v-8M39 64v-6" fill="none" stroke="#0083c2" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="122" cy="68" r="3" fill="#fde68a"/><circle cx="28" cy="32" r="2.5" fill="#c5e6b4"/>
+                        </svg>
                         <h4>아직 신청한 타겟 광고가 없어요</h4>
                         <p>신청서에 매체·타겟·일정·문구를 적어 주시면<br>담당자가 대상 인원과 견적을 안내드립니다.</p>
+                        <div class="empty-steps">
+                            <span class="ta-chip g"><svg class="ic"><use href="#i-file"/></svg>신청서 작성</span><svg class="ic"><use href="#i-arrow"/></svg>
+                            <span class="ta-chip g"><svg class="ic"><use href="#i-card"/></svg>견적 확인 · 결제</span><svg class="ic"><use href="#i-arrow"/></svg>
+                            <span class="ta-chip g"><svg class="ic"><use href="#i-send"/></svg>발송 · 리포트</span>
+                        </div>
                         <div class="empty-actions">
                             <a href="target-ad.html" class="btn btn-outline btn-sm">서비스 소개 보기</a>
                             <a href="target-ad-apply.html" class="btn btn-primary btn-sm">신청하기</a>
@@ -357,18 +409,32 @@
 
                     <!-- 상태 안내 -->
                     <div class="example-label">상태 안내</div>
-                    <div class="legend" id="statusLegend">
-                        <div class="legend-item"><span class="st st-draft">작성 중</span>임시저장한 신청서예요. 이어서 작성하고 접수해 주세요. 한 번에 한 건만 둘 수 있어요.</div>
-                        <div class="legend-item"><span class="st st-received">접수</span>신청이 접수됐어요. 매체에 대상 인원 확인을 요청했고, 대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다.</div>
-                        <div class="legend-item"><span class="st st-quoteprep">견적 준비 중</span>매체가 대상 인원을 확인하고, 담당자가 견적을 확인하고 있어요.</div>
-                        <div class="legend-item"><span class="st st-quote">견적 확인·결제 대기</span>담당자가 승인한 견적이 도착했어요. 확인하고 결제해 주세요 (카드·가상계좌·전용계좌).</div>
-                        <div class="legend-item"><span class="st st-copy">문구 확인 필요</span>매체 가이드에 맞춰 고친 문구가 왔어요. 발송 7일 전까지 확정하거나 다시 수정을 요청해 주세요. 확정한 뒤에는 오타만 고칠 수 있어요.</div>
-                        <div class="legend-item"><span class="st st-ready">발송 준비</span>매체 예약이 끝났어요. 확정한 문구로 만든 테스트 발송본(캡처·원문)이 늦어도 발송 1~2일 전까지 오면, 그대로 나갔는지 확인해 주세요.</div>
-                        <div class="legend-item"><span class="st st-sent">발송 완료</span>발송이 끝났어요. 리포트는 영업일 4일 안에 드립니다.</div>
-                        <div class="legend-item"><span class="st st-reported">리포트 도착</span>결과 리포트를 볼 수 있어요.</div>
-                        <div class="legend-item"><span class="st st-rejected">반려</span>진행할 수 없는 신청이에요. 담당자가 적은 사유를 확인하고 다시 신청할 수 있어요.</div>
-                        <div class="legend-item"><span class="st st-cancelreq">취소 요청</span>결제 후 취소를 요청했어요. 담당자가 매체와 확인한 뒤 결과를 안내합니다.</div>
-                        <div class="legend-item"><span class="st st-canceled">취소</span>신청이 취소되었어요.</div>
+                    <div class="legend-flow" id="statusLegend">
+                        <div class="legend-cols">
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-file"/></svg></span>1 신청</div><div class="st-wrap"><span class="st st-draft">작성 중</span></div></div>
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-card"/></svg></span>2 견적 확인 · 결제</div><div class="st-wrap"><span class="st st-received">접수</span><span class="st st-quoteprep">견적 준비 중</span><span class="st st-quote">견적 확인·결제 대기</span></div></div>
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-pen"/></svg></span>3 문구 확정</div><div class="st-wrap"><span class="st st-copy">문구 확인 필요</span><span class="ta-dday"><svg class="ic"><use href="#i-calendar"/></svg>발송 7일 전까지</span></div></div>
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-eye"/></svg></span>4 테스트 확인</div><div class="st-wrap"><span class="st st-ready">발송 준비</span><span class="ta-dday blue"><svg class="ic"><use href="#i-calendar"/></svg>발송 1~2일 전 도착</span></div></div>
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-send"/></svg></span>5 발송</div><div class="st-wrap"><span class="st st-sent">발송 완료</span></div></div>
+                            <div class="legend-col"><div class="legend-col-head"><span class="ic-box sm"><svg class="ic"><use href="#i-chart"/></svg></span>6 리포트</div><div class="st-wrap"><span class="st st-reported">리포트 도착</span><span class="ta-dday green"><svg class="ic"><use href="#i-calendar"/></svg>영업일 4일 안</span></div></div>
+                        </div>
+                        <div class="legend-other"><b>그 밖의 상태</b><span class="st st-rejected">반려</span><span class="st st-cancelreq">취소 요청</span><span class="st st-canceled">취소</span></div>
+                        <details class="mt-fold">
+                            <summary><svg class="ic"><use href="#i-info"/></svg>상태별 뜻 자세히 보기<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+                            <div class="mt-fold-body legend-list">
+                                <div class="legend-item"><span class="st st-draft">작성 중</span>임시저장한 신청서예요. 이어서 작성하고 접수해 주세요. 한 번에 한 건만 둘 수 있어요.</div>
+                                <div class="legend-item"><span class="st st-received">접수</span>신청이 접수됐어요. 매체에 대상 인원 확인을 요청했고, 대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다.</div>
+                                <div class="legend-item"><span class="st st-quoteprep">견적 준비 중</span>매체가 대상 인원을 확인하고, 담당자가 견적을 확인하고 있어요.</div>
+                                <div class="legend-item"><span class="st st-quote">견적 확인·결제 대기</span>담당자가 승인한 견적이 도착했어요. 확인하고 결제해 주세요 (카드·가상계좌·전용계좌).</div>
+                                <div class="legend-item"><span class="st st-copy">문구 확인 필요</span>매체 가이드에 맞춰 고친 문구가 왔어요. 발송 7일 전까지 확정하거나 다시 수정을 요청해 주세요. 확정한 뒤에는 오타만 고칠 수 있어요.</div>
+                                <div class="legend-item"><span class="st st-ready">발송 준비</span>매체 예약이 끝났어요. 확정한 문구로 만든 테스트 발송본(캡처·원문)이 늦어도 발송 1~2일 전까지 오면, 그대로 나갔는지 확인해 주세요.</div>
+                                <div class="legend-item"><span class="st st-sent">발송 완료</span>발송이 끝났어요. 리포트는 영업일 4일 안에 드립니다.</div>
+                                <div class="legend-item"><span class="st st-reported">리포트 도착</span>결과 리포트를 볼 수 있어요.</div>
+                                <div class="legend-item"><span class="st st-rejected">반려</span>진행할 수 없는 신청이에요. 담당자가 적은 사유를 확인하고 다시 신청할 수 있어요.</div>
+                                <div class="legend-item"><span class="st st-cancelreq">취소 요청</span>결제 후 취소를 요청했어요. 담당자가 매체와 확인한 뒤 결과를 안내합니다.</div>
+                                <div class="legend-item"><span class="st st-canceled">취소</span>신청이 취소되었어요.</div>
+                            </div>
+                        </details>
                     </div>
                 </div>
             </div>
@@ -382,6 +448,40 @@
         function goDetail(no) {
             location.href = 'mypage-target-ad-detail.html?no=' + encodeURIComponent(no);
         }
+        // 진행 단계 (서비스 소개의 6단계와 같음): 1 신청 · 2 견적 확인·결제 · 3 문구 확정 · 4 테스트 확인 · 5 발송 · 6 리포트
+        // stage = 지금 머무는 단계(0 = 반려·취소), me = 고객 차례
+        const STAGE_NAMES = ['', '신청', '견적 확인·결제', '문구 확정', '테스트 확인', '발송', '리포트'];
+        const STAGE = {
+            DRAFT: { stage: 1, me: true }, RECEIVED: { stage: 2 }, QUOTE_PREPARING: { stage: 2 }, QUOTE_READY: { stage: 2, me: true },
+            COPY_CONFIRM: { stage: 3, me: true }, SEND_READY: { stage: 4, me: true }, SENT: { stage: 5, sent: true }, REPORTED: { stage: 6, done: true },
+            REJECTED: { stage: 0, me: true }, CANCEL_REQUESTED: { stage: 0 }, CANCELED: { stage: 0 }
+        };
+        (function renderStages() {
+            const count = {}, meCount = {};
+            document.querySelectorAll('#requestTable tbody tr').forEach(function(tr) {
+                const m = STAGE[tr.dataset.status] || { stage: 0 };
+                count[m.stage] = (count[m.stage] || 0) + 1;
+                if (m.me) meCount[m.stage] = (meCount[m.stage] || 0) + 1;
+                const box = tr.querySelector('.mini-steps');
+                if (!box) return;
+                let html = '';
+                for (let i = 1; i <= 6; i++) {
+                    let c = '';
+                    if (m.stage > 0) c = (i < m.stage || m.done || (m.sent && i === 5)) ? 'done' : (i === m.stage ? 'cur' : '');
+                    html += '<i class="' + c + '"></i>';
+                }
+                box.innerHTML = html;
+                box.className = 'mini-steps' + (m.me ? ' me' : '') + (m.stage === 0 ? ' off' : '');
+                box.setAttribute('aria-label', m.stage ? '6단계 중 ' + m.stage + '단계 ' + STAGE_NAMES[m.stage] : '진행 멈춤');
+                box.insertAdjacentHTML('afterend', '<span class="mini-step-label">' + (m.stage ? m.stage + '/6 ' + STAGE_NAMES[m.stage] + (m.done ? ' 완료' : '') : '진행 멈춤') + '</span>');
+            });
+            document.querySelectorAll('#stageList .mt-pipe-item').forEach(function(li) {
+                const k = Number(li.dataset.stage), n = count[k] || 0, me = meCount[k] || 0;
+                li.querySelector('.mt-pipe-n').innerHTML = n + '<small>건</small>';
+                li.querySelector('.mt-pipe-me').textContent = me ? '내 차례 ' + me + '건' : '';
+                li.classList.toggle('has-me', me > 0);
+            });
+        })();
         // 상태 필터 (목업: 화면에서 행만 거름)
         function applyFilter() {
             const status = document.getElementById('statusFilter').value;
@@ -444,16 +544,31 @@
                 selector: '#todoSummary',
                 title: '3. 내가 할 일 요약',
                 position: { top: '-12px', left: '-12px' },
-                description: '요약 카드 (Summary Card)',
+                description: '요약 카드 (아이콘 + 숫자)',
                 function: '고객이 움직여야 진행되는 신청 수를 상태별로 보여 줌',
                 behavior: [
                     '• 작성 중 = DRAFT / 견적 확인·결제 필요 = QUOTE_READY / 수정 문구 확인 필요 = COPY_CONFIRM / 반려 사유 확인 = REJECTED (확인 전)',
-                    '【동작】 카드를 누르면 상태 필터를 그 상태로 바꿔 목록을 거름. 0건 카드는 회색, 누를 수 없음'
+                    '【모양】 카드마다 단계 아이콘(신청서·카드·펜·경고) + 큰 숫자 + 한 줄. 고객 차례는 주황, 반려는 빨강 - 근거: 11/24 주간회의: 고객 안내·시각적 가이드 보강',
+                    '【동작】 카드를 누르면 상태 필터를 그 상태로 바꿔 목록을 거름. 0건 카드는 흐리게(.zero), 누를 수 없음'
+                ]
+            },
+            {
+                selector: '#stageOverview',
+                title: '4. 단계별 신청 현황',
+                position: { top: '-12px', left: '-12px' },
+                description: '파이프라인 (아이콘 + 건수)',
+                function: '내 신청이 6단계 중 어디에 몇 건 있는지 한눈에',
+                behavior: [
+                    '【단계】 서비스 소개(target-ad.html) 이용 안내 6단계와 같은 이름 · 아이콘: 신청 → 견적 확인·결제 → 문구 확정 → 테스트 확인 → 발송 → 리포트 + 반려·취소',
+                    '【매핑】 DRAFT=신청 / RECEIVED·QUOTE_PREPARING·QUOTE_READY=견적 확인·결제 / COPY_CONFIRM=문구 확정 / SEND_READY=테스트 확인 / SENT=발송 / REPORTED=리포트 / REJECTED·CANCEL_REQUESTED·CANCELED=반려·취소',
+                    '• 고객 차례인 건이 있으면 칸을 주황으로 칠하고 "내 차례 N건" 표시',
+                    '• 건수는 조회 결과(상태별 count)로 계산. 목업은 아래 목록 행으로 셈',
+                    '• 근거: 11/24 주간회의: 고객 안내·시각적 가이드 보강 (텍스트를 도표로)'
                 ]
             },
             {
                 selector: '#filterBar',
-                title: '4. 검색 필터',
+                title: '5. 검색 필터',
                 position: { top: '-12px', left: '-12px' },
                 description: '필터 바 (Filter Bar)',
                 function: '상태, 접수 기간, 검색어, 내가 할 일만 보기로 목록을 거름',
@@ -468,44 +583,48 @@
             },
             {
                 selector: '#requestTable',
-                title: '5. 신청 목록',
+                title: '6. 신청 목록',
                 position: { top: '-12px', left: '-12px' },
-                description: '테이블 (Table)',
-                function: '접수번호, 현장·캠페인명, 매체(하나), 발송 희망일, 상태 배지, 다음 할 일',
+                description: '테이블 (Table) · 모바일은 카드',
+                function: '접수번호, 현장·캠페인명, 매체(하나), 발송 희망일, 진행 상태(배지 + 미니 단계 막대), 다음 할 일(칩 + 기한)',
                 behavior: [
                     '【데이터】 GET /target-ad/requests → [{requestNo, campaignName, receivedAt, media, sendDates, status, nextAction}]',
                     '• 신청 하나에 매체 하나 (매체마다 따로 신청)',
-                    '• 작성 중 건은 접수번호 없이 "—", 행 클릭 시 target-ad-apply.html (이어서 작성)',
+                    '• 작성 중 건은 접수번호 없이 "-", 행 클릭 시 target-ad-apply.html (이어서 작성)',
                     '• 발송 희망일: 확정 전 1순위 + "외 N개 날짜", 확정 후 확정일',
-                    '• 다음 할 일: 고객 차례면 주황 점(이어서 작성, 견적 확인 후 결제, 수정 문구 확인, 테스트 발송 확인, 반려 사유 확인), 톡벨 차례면 회색',
+                    '【진행 상태】 상태 배지 아래 6칸 미니 막대 + "n/6 단계명". 지난 단계 초록, 지금 단계는 고객 차례면 주황 · 톡벨·매체 차례면 파랑, 반려·취소는 회색 "진행 멈춤" (매핑은 4번과 같음)',
+                    '【다음 할 일】 아이콘 칩. 고객 차례면 주황(이어서 작성, 견적 확인 후 결제, 수정 문구 확인, 테스트 발송 확인), 반려는 빨강, 톡벨 차례면 회색 모래시계, 리포트 보기는 초록',
+                    '【기한 칩】 문구 확인 필요 = "D-7 · 확정 발송일 - 7일 날짜까지 확정" / 발송 준비 = "발송 1~2일 전 도착" / 발송 완료 = "영업일 4일 내" / 견적 확인·결제 대기 = "결제 기한은 견적에 표시" (고객 결제 마감 〔정할 것〕)',
                     '【동작】 행 클릭 → mypage-target-ad-detail.html?no={접수번호}',
                     '【정렬·페이지】 최근 접수순(작성 중 건은 맨 위), 20건씩. 모바일은 카드 형태'
                 ]
             },
             {
                 selector: '#emptyState',
-                title: '6. 빈 상태',
+                title: '7. 빈 상태',
                 position: { top: '-12px', left: '-12px' },
-                description: '빈 상태 (Empty State)',
+                description: '빈 상태 (Empty State) + 일러스트',
                 function: '신청이 없거나 조건에 맞는 신청이 없을 때',
                 behavior: [
+                    '【모양】 인라인 SVG 일러스트(휴대폰 · 발송 · 리포트) + 3단계 칩(신청서 작성 → 견적 확인·결제 → 발송·리포트). 이미지 파일 없이 코드로 그림',
                     '【신청이 한 건도 없음】 [서비스 소개 보기] [신청하기(target-ad-apply.html)]',
                     '【필터 결과 없음】 "조건에 맞는 신청이 없어요" + [필터 초기화]'
                 ]
             },
             {
                 selector: '#statusLegend',
-                title: '7. 상태 배지 (새 흐름)',
+                title: '8. 상태 배지 (새 흐름)',
                 position: { top: '-12px', left: '-12px' },
-                description: '범례 (Legend)',
-                function: '고객용 상태 11개의 뜻',
+                description: '흐름도 범례 + 펼쳐 보기',
+                function: '고객용 상태 11개를 6단계 흐름 위에 놓고, 뜻은 펼쳐서 봄',
                 behavior: [
+                    '【모양】 6단계 칸 안에 그 단계의 상태 배지 + 기한 칩(발송 7일 전까지 / 발송 1~2일 전 도착 / 영업일 4일 안), 아래 "그 밖의 상태"(반려 · 취소 요청 · 취소). [상태별 뜻 자세히 보기]를 펼치면 상태 11개 설명 전문 - 근거: 11/24 주간회의: 고객 안내·시각적 가이드 보강',
                     '【상태 코드】 DRAFT 작성 중(임시저장) / RECEIVED 접수 / QUOTE_PREPARING 견적 준비 중 / QUOTE_READY 견적 확인·결제 대기 / COPY_CONFIRM 문구 확인 필요 / SEND_READY 발송 준비 / SENT 발송 완료 / REPORTED 리포트 도착 / REJECTED 반려 / CANCEL_REQUESTED 취소 요청 / CANCELED 취소',
                     '【전이】 RECEIVED → (Slack으로 CJ 모수확인 요청) QUOTE_PREPARING → (CJ 회신, 관리자 승인) QUOTE_READY → (결제 = 최종 승인: 카드 승인 또는 가상계좌·전용계좌 입금 확인 → 추가 검수 없이 Slack으로 CJ 결제 승인 전달) SEND_READY',
                     '• RECEIVED 안내 문구: 접수되면 사람 확인 없이 Slack으로 CJ에 모수 확인 요청이 자동(배치) 전달되므로 "매체에 대상 인원 확인을 요청했고, 대상 인원과 견적이 나오면 담당자가 확인한 뒤 알려 드립니다."',
                     '• SEND_READY 중 CJ 수정 문구가 오면 COPY_CONFIRM → 고객 확정 시 SEND_READY 로 복귀',
                     '• 테스트 발송 확인은 SEND_READY 안에서 진행 → 발송되면 SENT → 리포트 반영 REPORTED',
-                    '• 문구 확인 필요 안내 문구: 발송 7일 전까지 확정, 확정 뒤에는 오타만 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
+                    '• 문구 확인 필요 안내 문구: 발송 7일 전까지 확정, 확정 뒤에는 오타만 - 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
                     '• 발송 준비 안내 문구: 테스트 문자 수신이 아니라 테스트 발송본(캡처·원문)으로, 확정한 문구가 그대로 나갔는지 보는 최종 확인. 늦어도 발송 1~2일 전까지 옴 (CJ 11/23 16:12 "보통 D-1~2일전까지 발송됩니다")',
                     '• REJECTED: 관리자가 CJ 회신을 보고 수동 처리, 사유는 담당자가 적은 문장. 메일·문자 알림 (11/16 잠정)',
                     '• CANCEL_REQUESTED: 결제 후 취소 요청 → 담당자 확인 후 CANCELED 또는 원래 상태로',
