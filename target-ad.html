@@ -559,8 +559,8 @@
                     <div class="ta-min-note"><span class="ic-box sm orange"><svg class="ic"><use href="#i-alert"/></svg></span><div><strong>건수가 모자라면?</strong>신청서에서 바로 알려 드려요. 최소 건수가 낮은 매체를 고르거나 건수를 늘려 주세요.</div></div>
                     <div class="ta-min-note"><span class="ic-box sm blue"><svg class="ic"><use href="#i-plus"/></svg></span><div><strong>NICE</strong>제휴 예정입니다. 열리면 이 표에 추가합니다.</div></div>
                 </div>
-                <details class="ta-fold" id="taMinFold">
-                    <summary><svg class="ic"><use href="#i-table"/></svg>매체별 발송단가 · 최소 건수 · 최소 금액 표 보기<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+                <details class="ta-fold" id="taMinFold" open>
+                    <summary><svg class="ic"><use href="#i-table"/></svg>매체별 발송단가 · 최소 건수 · 최소 금액 표<svg class="ic chev"><use href="#i-chev"/></svg></summary>
                     <div class="ta-min-scroll"><table class="ta-table" id="taMinTable">
                         <thead><tr><th>구분</th><th>매체</th><th style="text-align:right;">발송단가</th><th style="text-align:right;">최소 건수</th><th style="text-align:right;">최소 금액</th></tr></thead>
                         <tbody>
@@ -887,7 +887,7 @@
                     '• 5만 건: LG U+, 신한·하나·롯데·현대카드, 신세계포인트, 카카오페이(500만 원)',
                     '• 막대 길이는 최소 건수 비율(2:3:5). 매체 칩 수 합계 17 = 표 행 수',
                     '• 안내 3칸: 매체마다 따로 채움(합산 불가) / 건수가 모자라면 신청서에서 바로 알림 / NICE는 요금표에 없어 "제휴 예정"으로만 안내',
-                    '【요금표】 details 접기, 처음엔 닫힘. 열면 발송단가·최소 건수·최소 금액 17행. 모바일은 표 가로 스크롤(접기 안에서만)',
+                    '【요금표】 details 접기, 처음엔 펼침(사용자 결정 12/7). 열면 발송단가·최소 건수·최소 금액 17행. 모바일은 표 가로 스크롤(접기 안에서만)',
                     '【표시 단가】 요금표 발송단가. 톡벨 판매 단가가 정해지면 교체 〔결정〕',
                     '• 어드민 매체 규칙표와 같은 API (target_ad_media_rule)',
                     '【디자인】 11/24 주간회의: 고객 안내·시각적 가이드 보강 - 17행 표를 먼저 보여 주던 것을 구간 도표로 바꿈'
